@@ -22,14 +22,6 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
         data: { session },
     } = await supabase.auth.getSession();
 
-    let UserData = await getAvatarName(session);
-    // @ts-ignore
-    let username = UserData.username;let avatar = UserData.avatar;
-
-    let UserStat = await getProfileStats(session);
-    // @ts-ignore
-    let list_stat = UserStat.lists;let watchlist_stat = UserStat.watchlist;let rating_stat = UserStat.rating;let trivia_stat = UserStat.trivia;
-
     if (!session) {
         return {
             redirect: {
@@ -38,6 +30,16 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
             }
         }
     }
+
+    const [UserData, UserStat] = await Promise.all([
+        getAvatarName(session, supabase),
+        getProfileStats(session, supabase),
+    ]);
+    // @ts-ignore
+    let username = UserData.username;let avatar = UserData.avatar;
+
+    // @ts-ignore
+    let list_stat = UserStat.lists;let watchlist_stat = UserStat.watchlist;let rating_stat = UserStat.rating;let trivia_stat = UserStat.trivia;
 
     return {
         props: {

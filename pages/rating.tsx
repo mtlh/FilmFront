@@ -21,12 +21,6 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
         data: { session },
     } = await supabase.auth.getSession();
 
-    let UserData = await getAvatarName(session);
-    // @ts-ignore
-    let username = UserData.username;
-    // @ts-ignore
-    let avatar = UserData.avatar;
-
     if (!session) {
         return {
             redirect: {
@@ -35,10 +29,19 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
             }
         }
     }
-    const { data } = await supabase
-    .from('rating')
-    .select('itemid, itemname, type, image, added, rating, comment')
-    .eq('userid', session?.user.id)
+
+    const [{ data }, UserData] = await Promise.all([
+        supabase
+            .from('rating')
+            .select('itemid, itemname, type, image, added, rating, comment')
+            .eq('userid', session.user.id),
+        getAvatarName(session, supabase),
+    ]);
+
+    // @ts-ignore
+    let username = UserData.username;
+    // @ts-ignore
+    let avatar = UserData.avatar;
 
     return {
         props: {

@@ -9,22 +9,27 @@ import { useState } from "react";
 import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from "../../functions/getAvatarName";
+import { tmdb } from "../../functions/tmdb";
 import { useSession } from '@supabase/auth-helpers-react';
 import { apiPost } from '../../functions/api';
 import { toast, ToastContainer } from 'react-toastify';
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
-    // Fetch data from external API
     const personid = ctx.query.personid;
-    const main = await fetch("https://api.themoviedb.org/3/person/" + personid + "?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-    const credits = await fetch("https://api.themoviedb.org/3/person/" + personid + "/combined_credits?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-    
     const supabase = createPagesServerClient(ctx);
-    const {
-        data: { session },
-    } = await supabase.auth.getSession()
 
-    let UserData = await getAvatarName(session);
+    const [main, credits, { data: { session } }] = await Promise.all([
+        tmdb(`person/${personid}`),
+        tmdb(`person/${personid}/combined_credits`),
+        supabase.auth.getSession(),
+    ]);
+
+    const [UserData, is_watchlist, is_rating] = await Promise.all([
+        getAvatarName(session, supabase),
+        supabase.from('watchlist').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "person"),
+        supabase.from('rating').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "person"),
+    ]);
+
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore
@@ -35,17 +40,13 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
         isloggedin = true;
     }
 
-    // @ts-ignore
-    let is_watchlist = await supabase.from('watchlist').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "person");
     let watchlist_bool = false;
     // @ts-ignore
     if (is_watchlist.data?.length > 0) {
         watchlist_bool = true;
     }
 
-    // @ts-ignore
-    let is_rating = await supabase.from('rating').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "person");
-    let rating_bool = false;
+    let rating_bool: any = false;
     // @ts-ignore
     if (is_rating.data?.length > 0) {rating_bool = is_rating.data[0];};
 

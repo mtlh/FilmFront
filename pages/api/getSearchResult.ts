@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
+import { tmdb } from "../../functions/tmdb";
 
 const ALLOWED_TYPES = new Set(["movie", "tv", "person", "multi"]);
 const MAX_TERM_LENGTH = 200;
@@ -23,31 +24,12 @@ export default async function getSearchResult(req: NextApiRequest, res: NextApiR
         return;
     }
 
-    const apiKey = process.env.TMDB_APIKEY || process.env.NEXT_PUBLIC_APIKEY;
-    if (!apiKey) {
-        console.error("getSearchResult is missing the TMDB API key");
-        res.status(500).json({ message: "Search is unavailable" });
-        return;
-    }
-
-    const params = new URLSearchParams({
-        query: rawTerm.trim(),
-        language: "en-US",
-        include_adult: "false",
-        api_key: apiKey,
-    });
-
     try {
-        const response = await fetch(`https://api.themoviedb.org/3/search/${rawType}?${params.toString()}`, {
-            signal: AbortSignal.timeout(8000),
-        });
+        // Search changes fast: one minute in the data cache. The client-visible
+        // result can safely be reused by the CDN for a few more minutes.
+        const movie = await tmdb(`search/${rawType}`, { query: rawTerm.trim(), include_adult: false }, 60);
 
-        if (!response.ok) {
-            res.status(502).json({ message: "Search is unavailable" });
-            return;
-        }
-
-        const movie = await response.json();
+        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
         res.status(200).json({ result: movie });
     } catch {
         res.status(502).json({ message: "Search is unavailable" });

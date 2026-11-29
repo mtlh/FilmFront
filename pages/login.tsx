@@ -8,6 +8,7 @@ import { GetServerSidePropsContext } from 'next';
 import Nav from '../components/Nav';
 import router, { useRouter } from 'next/router';
 import { getAvatarName } from '../functions/getAvatarName';
+import { tmdb } from '../functions/tmdb';
 import { MediaImage } from '../components/MediaImage';
 import { apiPost } from '../functions/api';
 
@@ -45,7 +46,12 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
 
     const callback = safeCallback(ctx.query.callback);
     
-    const movie = await fetch("https://api.themoviedb.org/3/trending/movie/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString() + "&language=en-US&include_adult=false").then((response) => response.json());
+    const supabase = createPagesServerClient(ctx)
+    const [movie, { data: { session } }] = await Promise.all([
+        tmdb("trending/movie/week", { include_adult: false }),
+        supabase.auth.getSession(),
+    ]);
+
     const baseimg = "https://image.tmdb.org/t/p/original"
     const movie_arr: (string | number)[][] = [];
     var counter = 0;
@@ -60,14 +66,8 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
         counter++;
     });
     var movie_item = movie_arr[Math.floor(Math.random()*movie_arr.length)];
-    // Create authenticated Supabase Client
-    const supabase = createPagesServerClient(ctx)
-    // Check if we have a session
-    const {
-        data: { session },
-    } = await supabase.auth.getSession()
 
-    let UserData = await getAvatarName(session);
+    let UserData = await getAvatarName(session, supabase);
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore
