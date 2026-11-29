@@ -1,4 +1,5 @@
 import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 const BASE_IMG = "https://image.tmdb.org/t/p/w500";
 const MAX_PAGES = 19;
@@ -49,6 +50,69 @@ function currentMonth() {
     return new Date().getMonth().toString() + new Date().getFullYear().toString();
 }
 
+/**
+ * Atomically claims the monthly refresh by advancing `top500.month`.
+ *
+ * The conditional update is the cross-instance gate: two serverless instances
+ * racing on the same old month both send WHERE month = <old>, but only the
+ * first commits, and the second re-evaluates the predicate after the row lock
+ * is released and matches zero rows. Without this, every instance could pass a
+ * plain read-then-write check and each fire ~38 TMDb requests.
+ */
+async function claimRefresh(supabase: SupabaseClient, month: string): Promise<{ claimed: boolean; previousMonth: string | null }> {
+    const { data: existing, error } = await supabase.from("top500").select("month").eq("id", 1).maybeSingle();
+
+    if (error) {
+        console.error("refreshTop500 lookup failed", error.message);
+        return { claimed: false, previousMonth: null };
+    }
+
+    const previousMonth = typeof existing?.month === "string" ? existing.month : null;
+    if (previousMonth === month) {
+        return { claimed: false, previousMonth };
+    }
+
+    if (existing) {
+        const { data, error: claimError } = await supabase
+            .from("top500")
+            .update({ month: month })
+            .eq("id", 1)
+            .eq("month", previousMonth ?? "")
+            .select("id");
+
+        if (claimError) {
+            console.error("refreshTop500 claim failed", claimError.message);
+            return { claimed: false, previousMonth };
+        }
+
+        return { claimed: (data?.length ?? 0) > 0, previousMonth };
+    }
+
+    const { data, error: claimError } = await supabase
+        .from("top500")
+        .upsert({ id: 1, movie: [], tv: [], month: month }, { onConflict: "id", ignoreDuplicates: true })
+        .select("id");
+
+    if (claimError) {
+        console.error("refreshTop500 claim failed", claimError.message);
+        return { claimed: false, previousMonth };
+    }
+
+    return { claimed: (data?.length ?? 0) > 0, previousMonth };
+}
+
+async function releaseClaim(supabase: SupabaseClient, month: string, previousMonth: string | null) {
+    const { error } = await supabase
+        .from("top500")
+        .update({ month: previousMonth ?? "" })
+        .eq("id", 1)
+        .eq("month", month);
+
+    if (error) {
+        console.error("refreshTop500 claim release failed", error.message);
+    }
+}
+
 async function runRefresh(): Promise<boolean> {
     const apiKey = process.env.TMDB_APIKEY || process.env.NEXT_PUBLIC_APIKEY;
     if (!apiKey) {
@@ -59,13 +123,8 @@ async function runRefresh(): Promise<boolean> {
     const supabase = createPagesBrowserClient();
     const month = currentMonth();
 
-    const { data, error } = await supabase.from("top500").select("id").eq("month", month).limit(1);
-    if (error) {
-        console.error("refreshTop500 lookup failed", error.message);
-        return false;
-    }
-
-    if (data && data.length > 0) {
+    const { claimed, previousMonth } = await claimRefresh(supabase, month);
+    if (!claimed) {
         return false;
     }
 
@@ -117,6 +176,7 @@ async function runRefresh(): Promise<boolean> {
         }
     } catch (error) {
         console.error("refreshTop500 fetch failed", error instanceof Error ? error.message : error);
+        await releaseClaim(supabase, month, previousMonth);
         return false;
     }
 
@@ -126,6 +186,7 @@ async function runRefresh(): Promise<boolean> {
 
     if (saveError) {
         console.error("refreshTop500 save failed", saveError.message);
+        await releaseClaim(supabase, month, previousMonth);
         return false;
     }
 
@@ -138,7 +199,8 @@ async function runRefresh(): Promise<boolean> {
  * This used to be a public, unauthenticated API route that wrote to the
  * database and issued ~38 TMDb requests per call, so anyone could burn the
  * project's TMDb quota and trigger writes. It is now a server-only helper
- * called from the trivia page's getServerSideProps.
+ * called from the trivia page's getServerSideProps after the session check,
+ * with a database-level claim so instances cannot race each other.
  */
 export function refreshTop500(): Promise<boolean> {
     if (!inFlight) {
