@@ -73,11 +73,22 @@ async function runRefresh(): Promise<boolean> {
     const tvArr: (string | number | number[])[][] = [];
 
     try {
-        for (let counter = 1; counter < MAX_PAGES + 1; counter++) {
-            const moviePage = await tmdbPage(
-                `/movie/top_rated?page=${counter}&language=en-US&include_adult=false`,
-                apiKey
-            );
+        // Fetch all pages concurrently so a refresh fits in an SSR function's
+        // time budget; results are consumed in page order to keep the lists
+        // consistent with the previous implementation.
+        const pages = Array.from({ length: MAX_PAGES }, (_, index) => index + 1);
+        const pageResults = await Promise.all(
+            pages.map(async (counter) => {
+                const [moviePage, tvPage] = await Promise.all([
+                    tmdbPage(`/movie/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey),
+                    tmdbPage(`/tv/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey),
+                ]);
+
+                return { moviePage, tvPage };
+            })
+        );
+
+        for (const { moviePage, tvPage } of pageResults) {
             (moviePage.results as MovieResult[]).forEach((movie) => {
                 if (movie.original_language !== "en") return;
                 movieArr.push([
@@ -91,7 +102,6 @@ async function runRefresh(): Promise<boolean> {
                 ]);
             });
 
-            const tvPage = await tmdbPage(`/tv/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey);
             (tvPage.results as TvResult[]).forEach((tv) => {
                 if (tv.original_language !== "en") return;
                 tvArr.push([

@@ -20,10 +20,29 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
         data: { session },
     } = await supabase.auth.getSession()
 
+    let UserData = await getAvatarName(session);
+    // @ts-ignore
+    let username = UserData.username;
+    // @ts-ignore
+    let avatar = UserData.avatar;
+
+    if (!session) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/login",
+            }
+        }
+    }
+
+    // Only authenticated traffic can trigger the monthly refresh.
     await refreshTop500();
     const currentTop500 = await supabase.from("top500").select().eq("id", 1).maybeSingle();
-    const top500 = currentTop500.data;
+    if (currentTop500.error) {
+        console.error("trivia top500 lookup failed", currentTop500.error.message);
+    }
 
+    const top500 = currentTop500.data;
     if (!top500) {
         return {
             redirect: {
@@ -39,21 +58,6 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
     let movie_count = 0; let tv_count = 0;
     for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
     movie_count = movie_count-1; tv_count = tv_count-1;
-
-    let UserData = await getAvatarName(session);
-    // @ts-ignore
-    let username = UserData.username;
-    // @ts-ignore
-    let avatar = UserData.avatar;
-
-    if (!session) {
-        return {
-            redirect: {
-                permanent: false,
-                destination: "/login",
-            }
-        }
-    }
 
     return {
         props: {
