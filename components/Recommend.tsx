@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import { useRouter } from "next/router";
 import Link from "next/link";
 import {compareSecondColumn} from "../functions/SortSecond";
 import { useState } from "react";
@@ -9,7 +8,6 @@ const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export default function Recommended ({ recommend, type } : any) {
 
-    const router = useRouter();
     const rec_arr: (string | number)[][] = [];
     var counter = 0;
     if (type == "movie") {

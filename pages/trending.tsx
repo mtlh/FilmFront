@@ -8,7 +8,6 @@ import { GetServerSidePropsContext } from "next";
 import Nav from "../components/Nav";
 import { MediaImage } from "../components/MediaImage";
 import { tmdb } from "../functions/tmdb";
-import router from "next/router";
 import { getAvatarName } from "../functions/getAvatarName";
 
 const baseimg = "https://image.tmdb.org/t/p/w500";

@@ -10,7 +10,6 @@ import { getAvatarName } from "../functions/getAvatarName";
 import { tmdb } from "../functions/tmdb";
 import { MediaImage } from "../components/MediaImage";
 import { useState } from "react";
-import router from "next/router";
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     // Create authenticated Supabase Client

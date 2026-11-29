@@ -16,7 +16,6 @@ const Videos = dynamic(
 );
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs';
 import Nav from '../../components/Nav';
-import router from 'next/router';
 import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
 import { Hero } from '../../components/Hero';

@@ -2,7 +2,6 @@
 
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import Link from "next/link";
-import router from "next/router";
 import { useState } from "react";
 import { MediaImage } from "./MediaImage";
 
