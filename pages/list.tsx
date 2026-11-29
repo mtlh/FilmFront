@@ -7,6 +7,7 @@ import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
 import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse } from 'next';
 import { ParsedUrlQuery } from 'querystring';
 import Nav from '../components/Nav';
+import Link from 'next/link';
 import { apiPost } from '../functions/api';
 import { MediaImage } from '../components/MediaImage';
 import router from 'next/router';
@@ -74,12 +75,11 @@ export default function Lists({userlists, loggedin, username, avatar}: any) {
                     <p>{list.summary}</p>
                     <p>Updated: {list.created}</p>
                     <div className="card-actions justify-center">
-                        <button onClick={() => router.push("/list/" + list.listid)}>
-                            <button type="button"
-                                className="inline-block rounded-lg bg-blue-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-md hover:bg-blue-500 hover:text-white hover:scale-110 ease-in-out transition">
-                                View List
-                            </button>
-                        </button>
+                        <Link
+                            href={"/list/" + list.listid}
+                            className="inline-block rounded-lg bg-blue-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-md hover:bg-blue-500 hover:text-white hover:scale-110 ease-in-out transition">
+                            View List
+                        </Link>
                     </div>
                 </div>
             </li>

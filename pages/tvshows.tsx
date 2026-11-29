@@ -7,6 +7,7 @@ import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
 import { GetServerSidePropsContext } from "next";
 import router from "next/router";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import Nav from "../components/Nav";
 import { apiGet } from "../functions/api";
@@ -102,14 +103,14 @@ export default function MoviesHome( { mediatype, movie, isloggedin, username, av
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(movie[4].toString()); router.push("/tv/" + movie[4])}}>
+                    <Link href={"/tv/" + movie[4]} onClick={() => setMovieLoading(movie[4].toString())}>
                         <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {movie[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>
@@ -127,7 +128,7 @@ export default function MoviesHome( { mediatype, movie, isloggedin, username, av
                 <div className="mb-3 justify-center flex text-center m-auto">
                     <div className="input-group grid items-stretch w-full mb-4 grid-cols-6">
                         <input value={currentinput} onChange={(e) => InputChange(e.target.value)} type="search" onKeyDown={handleKeyDown} className="col-span-5 form-control relative flex-auto min-w-0 block w-full px-3 py-1.5 text-xl font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded-l-lg transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none" placeholder="Search Tv Shows" aria-label="Search" aria-describedby="button-addon2" />
-                        <button onClick={()=> setQuery(currentinput)} className="inline-block rounded-lg bg-blue-600 px-6 py-2.5 text-xl font-semibold leading-7 text-white shadow-md hover:bg-blue-500 ease-in-out transition" type="button" id="button-addon2">
+                        <button onClick={()=> setQuery(currentinput)} aria-label="Search" className="inline-block rounded-lg bg-blue-600 px-6 py-2.5 text-xl font-semibold leading-7 text-white shadow-md hover:bg-blue-500 ease-in-out transition" type="button" id="button-addon2">
                             <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" className="w-4" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                 <path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path>
                             </svg>

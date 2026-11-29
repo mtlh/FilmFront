@@ -1,4 +1,4 @@
-import router from "next/router";
+import Link from "next/link";
 import { useState } from "react";
 import { MediaImage } from "./MediaImage";
 
@@ -16,19 +16,17 @@ function safeImageUrl(value: unknown): string | undefined {
 export function RatingWatchCard ({type, itemdata, height} : any) {
     const [movie_loading, setMovieLoading] = useState("test");
     const image = itemdata ? safeImageUrl(itemdata.image) : undefined;
+    const typeKey = itemdata ? String(itemdata.type) : "";
+    const hasRoute = Object.prototype.hasOwnProperty.call(ITEM_ROUTES, typeKey);
+    const href = hasRoute ? ITEM_ROUTES[typeKey] + encodeURIComponent(String(itemdata.itemid)) : "/";
     const openItem = () => {
-        if (!itemdata) return;
-
-        const key = String(itemdata.type);
-        if (!Object.prototype.hasOwnProperty.call(ITEM_ROUTES, key)) return;
-
+        if (!hasRoute) return;
         setMovieLoading(itemdata.itemname);
-        router.push(ITEM_ROUTES[key] + encodeURIComponent(String(itemdata.itemid)));
     };
     return (
         <>
             <div className={"relative flex flex-col p-2 break-words shadow-soft-xl rounded-2xl bg-clip-border min-w-full" + height}>
-                <div className="relative h-40 w-full overflow-hidden rounded-xl hover:scale-105 transition" 
+                <Link href={href} className="relative block h-40 w-full overflow-hidden rounded-xl hover:scale-105 transition"
                     onClick={openItem}>
                     <MediaImage src={image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-center" />
                     <span className="absolute top-0 left-0 w-full h-full bg-gradient-to-tl from-gray-900 to-slate-800 opacity-80"></span>
@@ -45,8 +43,8 @@ export function RatingWatchCard ({type, itemdata, height} : any) {
                         :
                         <>
                             <div className="relative z-10 flex flex-col flex-auto h-full p-4">
-                                <h5 className="pt-2 font-bold text-white">{itemdata.itemname}</h5>
-                                <h5 className="pt-2 mb-4 font-base text-white">{itemdata.comment}</h5>
+                                <p className="pt-2 font-bold text-white">{itemdata.itemname}</p>
+                                <p className="pt-2 mb-4 font-base text-white">{itemdata.comment}</p>
                                 {type == "rating" && 
                                     <p className="mt-auto mb-0 font-semibold leading-normal text-white group text-sm">
                                         {itemdata.rating}/10
@@ -56,7 +54,7 @@ export function RatingWatchCard ({type, itemdata, height} : any) {
                             </div>
                         </>
                     }
-                </div>
+                </Link>
             </div>
         </>
     );

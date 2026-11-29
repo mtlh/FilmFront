@@ -150,7 +150,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                                 <div className="modal-box m-auto max-w-2xl text-left">
                                                     <p className='pb-4 font-bold text-xl text-black'>Rate '{name}'</p>
                                                     <p className='pb-4 font-normal text-md text-black'>Score: {ratingRange}</p>
-                                                    <input type="range" min="0" max="10" className="range range-primary p-4 ring-1 ring-slate-700 mb-4 " step="0.1" value={ratingRange} onChange={(e) => RatingChange(e.target.value)} />
+                                                    <input type="range" min="0" max="10" aria-label="Rating out of 10" className="range range-primary p-4 ring-1 ring-slate-700 mb-4 " step="0.1" value={ratingRange} onChange={(e) => RatingChange(e.target.value)} />
                                                     <p className='pb-4 font-normal text-md text-black'>Your comment:</p>
                                                     <div className="mb-3 text-left m-auto w-full">
                                                         <div className="input-group items-stretch w-full mb-6">
@@ -164,14 +164,14 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                                         {session && rating_bool != false ?
                                                             <button
                                                                 onClick={() => session.user && AddRating(session.user.id, main.id, name, poster_img, type, currentinput, ratingRange)}
-                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
+                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
                                                             >
                                                                 Update Rating
                                                             </button>
                                                             :
                                                             <button
                                                                 onClick={() => session.user && AddRating(session.user.id, main.id, name, poster_img, type, currentinput, ratingRange)}
-                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
+                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
                                                             >
                                                                 Create Rating
                                                             </button>
@@ -179,7 +179,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                                         {session && rating_bool != false &&
                                                             <button
                                                                 onClick={() => session.user && DeleteRating(session.user.id, main.id, name, poster_img, type, currentinput, ratingRange)}
-                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
+                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
                                                             >
                                                                 Delete Existing Rating
                                                             </button>
@@ -193,7 +193,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                     {session && watchlist_bool == false &&
                                         <button
                                             onClick={() => session.user && AddWatchlist(session.user.id, main.id, name, poster_img, type)}
-                                            className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
+                                            className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
                                         >
                                             Watchlist+
                                         </button>
@@ -201,18 +201,18 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                     {session && watchlist_bool == true &&
                                         <button
                                             onClick={() => session.user && RemoveWatchlist(session.user.id, main.id, type)}
-                                            className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
+                                            className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
                                         >
                                             Watchlist-
                                         </button>
                                     }
                                     {session && rating_bool != false &&
-                                        <label htmlFor="my-modal" className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition">
+                                        <label htmlFor="my-modal" className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition">
                                             Rating-
                                         </label>
                                     }
                                     {session && rating_bool == false &&
-                                        <label htmlFor="my-modal" className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition">
+                                        <label htmlFor="my-modal" className="text-center my-auto inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition">
                                             Rating+
                                         </label>
                                     }

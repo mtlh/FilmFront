@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import router from "next/router";
+import Link from "next/link";
 import { baseimg } from "../functions/baseimg";
 import { useState } from "react";
 import { MediaImage } from "./MediaImage";
@@ -24,9 +24,9 @@ export function Collection ({ collection } : any) {
                                 </>
                                 :
                                 <>
-                                    <button onClick={() => {setLoad(true); router.push("/collection/" + collection.id)}}>
+                                    <Link href={"/collection/" + collection.id} onClick={() => setLoad(true)}>
                                         <MediaImage src={baseimg + collection.poster_path} alt={collection.name} width={500} height={750} className="rounded-3xl p-2" />
-                                    </button>
+                                    </Link>
                                 </>
                             }
                         </div>

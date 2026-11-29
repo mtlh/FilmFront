@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /profile
+Disallow: /watchlist
+Disallow: /rating
+Disallow: /list
+Disallow: /trivia

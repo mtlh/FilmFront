@@ -21,6 +21,7 @@ import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
 import { Hero } from '../../components/Hero';
 import { MediaImage } from '../../components/MediaImage';
+import Link from 'next/link';
 import { compareSecondColumn } from '../../functions/SortSecond';
 import { isDateWithin5Days } from '../../functions/checkDate';
 import { tmdb } from '../../functions/tmdb';
@@ -148,9 +149,9 @@ export default function DisplayTv( { main, credits, recommend, videos, response,
                 <div>
                     {main.belongs_to_collection != null &&
                         <div key={main.belongs_to_collection} className="group cursor-pointer relative inline-block text-center">
-                            <button onClick={() => router.push("/collection/" + main.belongs_to_collection.id)}>
+                            <Link href={"/collection/" + main.belongs_to_collection.id}>
                                 <MediaImage src={baseimg + main.belongs_to_collection.poster_path.toString()} alt={main.belongs_to_collection.name.toString()} width={500} height={750} className="rounded-3xl p-2" />
-                            </button>
+                            </Link>
                         </div>
                     }
                 </div>

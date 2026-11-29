@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useAutoAnimate } from "@formkit/auto-animate/react";
+import Link from "next/link";
 import router from "next/router";
 import { useState } from "react";
 import { MediaImage } from "./MediaImage";
@@ -37,14 +38,14 @@ export default function Topcrew( { crewcredit } : any) {
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(person[4].toString()); router.push("/person/" + person[4])}}>
+                    <Link href={"/person/" + person[4]} onClick={() => setMovieLoading(person[4].toString())}>
                         <MediaImage src={person[2].toString()} alt={person[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {person[0]} as {person[3]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>

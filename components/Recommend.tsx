@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { useRouter } from "next/router";
+import Link from "next/link";
 import {compareSecondColumn} from "../functions/SortSecond";
 import { useState } from "react";
 import { MediaImage } from "./MediaImage";
@@ -65,14 +66,14 @@ export default function Recommended ({ recommend, type } : any) {
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(movie[4].toString()); router.push(movie[6])}}>
+                    <Link href={movie[6].toString()} onClick={() => setMovieLoading(movie[4].toString())}>
                         <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {movie[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>

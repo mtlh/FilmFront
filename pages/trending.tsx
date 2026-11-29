@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useState } from "react";
+import Link from "next/link";
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
 import { GetServerSidePropsContext } from "next";
@@ -87,14 +88,14 @@ export default function Trending( { movie, tv, people, isloggedin, username, ava
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(movie[4].toString()); router.push("/movie/" + movie[4])}}>
+                    <Link href={"/movie/" + movie[4]} onClick={() => setMovieLoading(movie[4].toString())}>
                         <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {movie[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>
@@ -143,14 +144,14 @@ export default function Trending( { movie, tv, people, isloggedin, username, ava
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(person[4].toString()); router.push("/tv/" + person[4])}}>
+                    <Link href={"/tv/" + person[4]} onClick={() => setMovieLoading(person[4].toString())}>
                         <MediaImage src={person[2].toString()} alt={person[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {person[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>
@@ -199,14 +200,14 @@ export default function Trending( { movie, tv, people, isloggedin, username, ava
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(person[4].toString()); router.push("/person/" + person[4])}}>
+                    <Link href={"/person/" + person[4]} onClick={() => setMovieLoading(person[4].toString())}>
                         <MediaImage src={person[2].toString()} alt={person[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {person[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>
