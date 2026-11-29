@@ -66,10 +66,10 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
     const display_avatar_list = avatar_list.map((count) =>
         <div key={count} className="group cursor-pointer m-auto" onClick={() => selectAvatar(count)}>
             {user_avatar == count &&
-                <img alt="avatar" src={"/avatar" + count + ".svg"} width="60%" className='bg-zinc-600 rounded-xl' />
+                <img alt="avatar" src={"/avatar" + count + ".svg"} width="60%" className='bg-zinc-600 rounded-xl' loading="lazy" decoding="async" />
             }
             {user_avatar != count &&
-                <img alt="avatar" src={"/avatar" + count + ".svg"} width="60%" className='' />
+                <img alt="avatar" src={"/avatar" + count + ".svg"} width="60%" className='' loading="lazy" decoding="async" />
             }
         </div>
     );
@@ -201,7 +201,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
                                         className="justify-center text-center m-auto inline-block rounded-lg bg-blue-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-md hover:bg-blue-500 hover:text-white hover:scale-110 ease-in-out transition">
                                         Save
                                     </button>                                  
-                                    <img alt="avatar" src={"/avatar" + user_avatar + ".svg"} width="100%" />
+                                    <img alt="avatar" src={"/avatar" + user_avatar + ".svg"} width="100%" decoding="async" />
                                 </div>
                                 <div className='col-span-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 m-auto'>
                                     {display_avatar_list}
