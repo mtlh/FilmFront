@@ -8,7 +8,9 @@ import dynamic from "next/dynamic";
 const AuthPanel = dynamic(() => import("./AuthForm"), {
   ssr: false,
   loading: () => (
-    <p className="py-6 text-center text-lg text-black">Loading sign in…</p>
+    <p role="status" className="py-6 text-center text-lg text-zinc-400">
+      Loading sign in…
+    </p>
   ),
 });
 

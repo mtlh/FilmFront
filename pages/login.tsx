@@ -116,7 +116,7 @@ export default function Login({loggedin, movie_item, username, avatar, callback}
                     {!session ? (
                         <>
                             <h1 className='font-semibold text-2xl p-2 text-black'>Login to FilmFront</h1>
-                            <AuthPanel supabaseClient={supabase} brand="blue" brandAccent="lightblue" />
+                            <AuthPanel supabaseClient={supabase} brand="blue" brandAccent="lightblue" messageText="black" />
                             <button onClick={async ()=> await supabase.auth.signInWithPassword({email: 'matthewtlharvey@gmail.com',password: 'demouser'})}
                                 className="inline-block rounded-lg bg-zinc-700 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-md hover:bg-zinc-900 hover:text-white hover:scale-110 ease-in-out transition">
                                 Demo User

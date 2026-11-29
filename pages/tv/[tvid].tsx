@@ -9,7 +9,10 @@ import Recommended from "../../components/Recommend";
 
 const Videos = dynamic(
     () => import("../../components/Videos").then((mod) => mod.Videos),
-    { ssr: false }
+    {
+        ssr: false,
+        loading: () => <div className="h-72 animate-pulse rounded-xl bg-zinc-800" aria-hidden="true" />,
+    }
 );
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs';
 import Nav from '../../components/Nav';

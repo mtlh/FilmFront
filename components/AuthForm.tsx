@@ -11,8 +11,11 @@ export default function AuthForm({
   supabaseClient,
   brand = "red",
   brandAccent = "darkred",
-  messageText = "black",
+  messageText,
 }: Props) {
+  const colors: Record<string, string> = { brand, brandAccent };
+  if (messageText) colors.messageText = messageText;
+
   return (
     <Auth
       supabaseClient={supabaseClient}
@@ -20,11 +23,7 @@ export default function AuthForm({
         theme: ThemeSupa,
         variables: {
           default: {
-            colors: {
-              brand,
-              brandAccent,
-              messageText,
-            },
+            colors,
           },
         },
       }}
