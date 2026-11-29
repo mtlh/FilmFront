@@ -34,7 +34,7 @@ export default function App({Component, pageProps }: AppProps<{ initialSession: 
           <meta property="og:site_name" content="FilmFront" />
           <meta property="og:title" content="FilmFront" />
           <meta property="og:description" content="Discover new movies and TV shows, rate what you've watched, build a watchlist and play trivia." />
-          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:card" content="summary" />
           <link rel="icon" href="/movie.png" />
           <link rel="apple-touch-icon" href="/movie.png" />
       </Head>

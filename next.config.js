@@ -6,8 +6,8 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    // TMDB artwork and the letter-avatar fallback are the only remote image
-    // sources used by the app, so allow-list them explicitly.
+    // TMDB artwork is the hot path; the letter-avatar fallback and the
+    // streaming-service logos on the home page are allow-listed too.
     remotePatterns: [
       { protocol: "https", hostname: "image.tmdb.org", pathname: "/t/p/**" },
       { protocol: "https", hostname: "eu.ui-avatars.com", pathname: "/api/**" },
