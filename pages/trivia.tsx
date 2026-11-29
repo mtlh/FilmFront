@@ -9,6 +9,7 @@ import { ParsedUrlQuery } from 'querystring';
 import { useState } from 'react';
 import Nav from '../components/Nav';
 import { getAvatarName } from '../functions/getAvatarName';
+import { refreshTop500 } from '../functions/refreshTop500';
 import axios from 'axios';
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData> | { req: NextApiRequest; res: NextApiResponse<any>; }) => {
@@ -19,10 +20,21 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
         data: { session },
     } = await supabase.auth.getSession()
 
-    const updateTop500 = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/Top500");
-    const currentTop500 = await supabase.from("top500").select().eq("id", 1);
+    await refreshTop500();
+    const currentTop500 = await supabase.from("top500").select().eq("id", 1).maybeSingle();
+    const top500 = currentTop500.data;
+
+    if (!top500) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/",
+            }
+        }
+    }
+
     // @ts-ignore
-    let movie = currentTop500.data[0].movie; let tv = currentTop500.data[0].tv;
+    let movie = top500.movie; let tv = top500.tv;
 
     let movie_count = 0; let tv_count = 0;
     for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
