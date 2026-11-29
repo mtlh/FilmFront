@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 const BASE_IMG = "https://image.tmdb.org/t/p/w500";
 const MAX_PAGES = 19;
 const FETCH_TIMEOUT_MS = 10_000;
+const FAILURE_COOLDOWN_MS = 60_000;
 
 type MovieResult = {
     title: string;
@@ -29,10 +30,12 @@ type TvResult = {
 
 // Requests that arrive while a refresh is running share the same promise.
 let inFlight: Promise<boolean> | null = null;
+// After a failed refresh, wait a minute before another request retries.
+let cooldownUntil = 0;
 
-async function tmdbPage(path: string, apiKey: string) {
+async function tmdbPage(path: string, apiKey: string, signal: AbortSignal) {
     const response = await fetch(`https://api.themoviedb.org/3${path}&api_key=${encodeURIComponent(apiKey)}`, {
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]),
     });
 
     if (!response.ok) {
@@ -136,22 +139,22 @@ async function runRefresh(): Promise<boolean> {
 
     const movieArr: (string | number | number[])[][] = [];
     const tvArr: (string | number | number[])[][] = [];
+    const controller = new AbortController();
+    // Fetch all pages concurrently so a refresh fits in an SSR function's
+    // time budget; results are consumed in page order to keep the lists
+    // consistent with the previous implementation.
+    const pages = Array.from({ length: MAX_PAGES }, (_, index) => index + 1);
+    const requests = pages.map(async (counter) => {
+        const [moviePage, tvPage] = await Promise.all([
+            tmdbPage(`/movie/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey, controller.signal),
+            tmdbPage(`/tv/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey, controller.signal),
+        ]);
+
+        return { moviePage, tvPage };
+    });
 
     try {
-        // Fetch all pages concurrently so a refresh fits in an SSR function's
-        // time budget; results are consumed in page order to keep the lists
-        // consistent with the previous implementation.
-        const pages = Array.from({ length: MAX_PAGES }, (_, index) => index + 1);
-        const pageResults = await Promise.all(
-            pages.map(async (counter) => {
-                const [moviePage, tvPage] = await Promise.all([
-                    tmdbPage(`/movie/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey),
-                    tmdbPage(`/tv/top_rated?page=${counter}&language=en-US&include_adult=false`, apiKey),
-                ]);
-
-                return { moviePage, tvPage };
-            })
-        );
+        const pageResults = await Promise.all(requests);
 
         for (const { moviePage, tvPage } of pageResults) {
             (moviePage.results as MovieResult[]).forEach((movie) => {
@@ -181,8 +184,21 @@ async function runRefresh(): Promise<boolean> {
             });
         }
     } catch (error) {
+        // Stop the remaining requests and wait for them to settle before
+        // releasing the claim, so a retry cannot overlap this batch.
+        controller.abort();
+        await Promise.allSettled(requests);
+
         console.error("refreshTop500 fetch failed", error instanceof Error ? error.message : error);
         await releaseClaim(supabase, month, claim);
+        cooldownUntil = Date.now() + FAILURE_COOLDOWN_MS;
+        return false;
+    }
+
+    if (movieArr.length < 2 || tvArr.length < 2) {
+        console.error("refreshTop500 received an incomplete payload");
+        await releaseClaim(supabase, month, claim);
+        cooldownUntil = Date.now() + FAILURE_COOLDOWN_MS;
         return false;
     }
 
@@ -199,6 +215,7 @@ async function runRefresh(): Promise<boolean> {
     if (saveError) {
         console.error("refreshTop500 save failed", saveError.message);
         await releaseClaim(supabase, month, claim);
+        cooldownUntil = Date.now() + FAILURE_COOLDOWN_MS;
         return false;
     }
 
@@ -220,6 +237,10 @@ async function runRefresh(): Promise<boolean> {
  * with a database-level claim so instances cannot race each other.
  */
 export function refreshTop500(): Promise<boolean> {
+    if (Date.now() < cooldownUntil) {
+        return Promise.resolve(false);
+    }
+
     if (!inFlight) {
         inFlight = runRefresh().finally(() => {
             inFlight = null;
