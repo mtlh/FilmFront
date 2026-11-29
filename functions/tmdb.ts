@@ -33,5 +33,9 @@ export async function tmdb<T = any>(
     { next: { revalidate } }
   );
 
+  if (!response.ok) {
+    throw new Error(`TMDB ${path} responded ${response.status}`);
+  }
+
   return (await response.json()) as T;
 }
