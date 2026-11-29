@@ -86,7 +86,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                             <div className="h-72 md:h-96 relative md:ml-3">
                                 {movie_loading.toString() == movie_item1[2].toString() ?
                                     <>
-                                        <Link href={"/movie/" + movie_item1[2]} onClick={() => setMovieLoading(movie_item1[2].toString())}>
+                                        <Link href={"/movie/" + movie_item1[2]} onClick={() => setMovieLoading(movie_item1[2].toString())} className="absolute inset-0">
                                             <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
                                         </Link>
                                         <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
@@ -99,7 +99,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                     </>
                                     :
                                     <>
-                                        <Link href={"/movie/" + movie_item1[2]} onClick={() => setMovieLoading(movie_item1[2].toString())}>
+                                        <Link href={"/movie/" + movie_item1[2]} onClick={() => setMovieLoading(movie_item1[2].toString())} className="absolute inset-0">
                                             <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill priority sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
                                         </Link>
                                     </>
@@ -244,7 +244,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                         <div className="h-80 md:h-96 relative">
                             {movie_loading.toString() == movie_item2[2].toString() ?
                                 <>
-                                    <Link href={"/movie/" + movie_item2[2]} onClick={() => setMovieLoading(movie_item2[2].toString())}>
+                                    <Link href={"/movie/" + movie_item2[2]} onClick={() => setMovieLoading(movie_item2[2].toString())} className="absolute inset-0">
                                         <MediaImage src={movie_item2[1]} alt={movie_item2[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
                                     </Link>
                                     <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
@@ -257,7 +257,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                 </>
                                 :
                                 <>
-                                    <Link href={"/movie/" + movie_item2[2]} onClick={() => setMovieLoading(movie_item2[2].toString())}>
+                                    <Link href={"/movie/" + movie_item2[2]} onClick={() => setMovieLoading(movie_item2[2].toString())} className="absolute inset-0">
                                         <MediaImage src={movie_item2[1]} alt={movie_item2[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
                                     </Link>
                                 </>
