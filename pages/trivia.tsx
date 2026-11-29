@@ -56,8 +56,9 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
     let movie = top500.movie; let tv = top500.tv;
 
     // A refresh holds a placeholder row with empty lists while it fetches;
-    // redirect instead of rendering an incomplete cache.
-    if (!Array.isArray(movie) || !Array.isArray(tv) || movie.length === 0 || tv.length === 0) {
+    // redirect instead of rendering an incomplete cache. The quiz needs at
+    // least two entries per list to pick distinct options.
+    if (!Array.isArray(movie) || !Array.isArray(tv) || movie.length < 2 || tv.length < 2) {
         return {
             redirect: {
                 permanent: false,
