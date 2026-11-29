@@ -302,5 +302,5 @@ async function SaveContent(items: any[], title: string, summary: string, listid:
         itemstr+= items[count][0] + "$%$";
         itemimgstr+= items[count][1] + "$%$";
     }
-    const response = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveList", {params: {listid: listid, title: title, summary: summary, items: itemstr, item_imgs: itemimgstr}});
+    const response = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveList", {}, {params: {listid: listid, title: title, summary: summary, items: itemstr, item_imgs: itemimgstr}});
 }

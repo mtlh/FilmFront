@@ -112,7 +112,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
             setBorder(other_movieid);
         }
         setClicked(true);
-        const getResult = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpdateTrivia", {params: {userid: session?.user.id, answer: JSON.stringify({"arr": arr, "movieid": movieid, "correct": bool})}});
+        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpdateTrivia", {}, {params: {answer: JSON.stringify({"arr": arr, "movieid": movieid, "correct": bool})}});
     }
     
     // @ts-ignore
