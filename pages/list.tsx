@@ -2,12 +2,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
-import { Auth, ThemeSupa } from '@supabase/auth-ui-react';
+import AuthPanel from '../components/AuthPanel';
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
 import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse } from 'next';
 import { ParsedUrlQuery } from 'querystring';
-import axios from 'axios';
 import Nav from '../components/Nav';
+import { apiPost } from '../functions/api';
 import { MediaImage } from '../components/MediaImage';
 import router from 'next/router';
 import { getAvatarName } from '../functions/getAvatarName';
@@ -50,10 +50,11 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
 }
 
 async function CreateList(userid: string, router: any) { 
-    const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/CreateList", {});
+    const result = await apiPost<{ listid: string }>("api/CreateList", {});
+    if (!result?.listid) return;
     router.push({
         pathname: '/list/[listid]',
-        query: { listid: getResult.data.listid },
+        query: { listid: result.listid },
     })
 }
 
@@ -101,20 +102,7 @@ export default function Lists({userlists, loggedin, username, avatar}: any) {
                             pass - demouser
                         </p>
                         <div className='max-w-xl m-auto text-center text-lg'>
-                            <Auth
-                                supabaseClient={supabase}
-                                appearance={{
-                                theme: ThemeSupa,
-                                variables: {
-                                    default: {
-                                    colors: {
-                                        brand: 'red',
-                                        brandAccent: 'darkred',
-                                    },
-                                    },
-                                },
-                                }}
-                            />
+                            <AuthPanel supabaseClient={supabase} />
                         </div>
                     </>
                 ) : (

@@ -5,11 +5,11 @@ const baseimg = "https://image.tmdb.org/t/p/w500";
 
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
-import axios from "axios";
 import { GetServerSidePropsContext } from "next";
 import router from "next/router";
 import { useEffect, useState } from "react";
 import Nav from "../components/Nav";
+import { apiGet } from "../functions/api";
 import { MediaImage } from "../components/MediaImage";
 import { getAvatarName } from "../functions/getAvatarName";
 
@@ -49,8 +49,8 @@ export default function MoviesHome( { mediatype, movie, isloggedin, username, av
 
     useEffect(() => {
         const fetchData = async () => {
-            const getResult = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/getSearchResult", {params: {searchterm: query, type: mediatype}});
-            setData(getResult.data.result);
+            const result = await apiGet<{ result: any }>("api/getSearchResult", {searchterm: query, type: mediatype});
+            if (result?.result) setData(result.result);
         }
         if (query != "") {
             fetchData();

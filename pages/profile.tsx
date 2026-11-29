@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
-import { Auth, ThemeSupa } from '@supabase/auth-ui-react';
+import AuthPanel from '../components/AuthPanel';
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
 import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse } from 'next';
 import { ParsedUrlQuery } from 'querystring';
@@ -10,7 +10,7 @@ import Nav from '../components/Nav';
 import router from 'next/router';
 import { getAvatarName } from '../functions/getAvatarName';
 import { useState } from 'react';
-import axios from 'axios';
+import { apiPost } from '../functions/api';
 import { toast, ToastContainer } from 'react-toastify';
 import { getProfileStats } from '../functions/getProfileStats';
 
@@ -101,7 +101,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
     
     async function saveAvatar(user_avatar: number) {
         saveAvatarToast();
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveAvatar", {}, {params: {user_avatar: user_avatar}});
+        const getResult = await apiPost("api/SaveAvatar", {user_avatar: user_avatar});
         router.push({
             pathname: router.pathname,
             query: { ...router.query },
@@ -109,7 +109,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
     }
     async function saveNickName(nickname: string) {
         saveNicknameToast();
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveNickname", {}, {params: {nickname: nickname}});
+        const getResult = await apiPost("api/SaveNickname", {nickname: nickname});
         router.push({
             pathname: router.pathname,
             query: { ...router.query },
@@ -122,20 +122,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
                 {!session ? (
                     <>
                         <div className='max-w-xl m-auto text-center text-lg'>
-                            <Auth
-                                supabaseClient={supabase}
-                                appearance={{
-                                theme: ThemeSupa,
-                                variables: {
-                                    default: {
-                                    colors: {
-                                        brand: 'red',
-                                        brandAccent: 'darkred',
-                                    },
-                                    },
-                                },
-                                }}
-                            />
+                            <AuthPanel supabaseClient={supabase} />
                         </div>
                     </>
                 ) : (

@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
-import { Auth, ThemeSupa } from '@supabase/auth-ui-react';
+import AuthPanel from '../components/AuthPanel';
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
 import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse } from 'next';
 import { ParsedUrlQuery } from 'querystring';
@@ -11,7 +11,7 @@ import Nav from '../components/Nav';
 import { MediaImage } from '../components/MediaImage';
 import { getAvatarName } from '../functions/getAvatarName';
 import { refreshTop500 } from '../functions/refreshTop500';
-import axios from 'axios';
+import { apiPost } from '../functions/api';
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData> | { req: NextApiRequest; res: NextApiResponse<any>; }) => {
     // Create authenticated Supabase Client
@@ -141,7 +141,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
             setBorder(other_movieid);
         }
         setClicked(true);
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpdateTrivia", {}, {params: {answer: JSON.stringify({"arr": arr, "movieid": movieid, "correct": bool})}});
+        const getResult = await apiPost("api/UpdateTrivia", {answer: JSON.stringify({"arr": arr, "movieid": movieid, "correct": bool})});
     }
     
     // @ts-ignore
@@ -300,20 +300,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                                 <br />
                                 pass - demouser
                             </p>
-                            <Auth
-                                supabaseClient={supabase}
-                                appearance={{
-                                theme: ThemeSupa,
-                                variables: {
-                                    default: {
-                                    colors: {
-                                        brand: 'red',
-                                        brandAccent: 'darkred',
-                                    },
-                                    },
-                                },
-                                }}
-                            />
+                            <AuthPanel supabaseClient={supabase} />
                         </div>
                     </>
                 ) : (

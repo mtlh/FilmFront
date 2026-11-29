@@ -1,11 +1,16 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable @next/next/no-img-element */
 
+import dynamic from 'next/dynamic';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import Topcast from "../../components/Topcast";
 import Topcrew from "../../components/Topcrew";
 import Recommended from "../../components/Recommend";
-import { Videos } from "../../components/Videos";
+
+const Videos = dynamic(
+    () => import("../../components/Videos").then((mod) => mod.Videos),
+    { ssr: false }
+);
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs';
 import Nav from '../../components/Nav';
 import router from 'next/router';
