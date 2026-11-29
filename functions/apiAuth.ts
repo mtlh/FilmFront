@@ -7,6 +7,9 @@ export type AuthContext = {
     userId: string;
 };
 
+/** Media types the UI can rate or watchlist. */
+export const ITEM_TYPES = new Set(["movie", "tv", "person", "collection"]);
+
 /**
  * Authenticates an API route with the Supabase session cookies.
  *

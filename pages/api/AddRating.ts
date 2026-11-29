@@ -1,7 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
-import { isHttpUrl, numberParam, requireMutation, stringParam, textParam } from "../../functions/apiAuth";
-
-const TYPES = /^[a-z]{3,16}$/;
+import { isHttpUrl, ITEM_TYPES, numberParam, requireMutation, stringParam, textParam } from "../../functions/apiAuth";
 
 export default async function AddRating(req: NextApiRequest, res: NextApiResponse<any>) {
     const auth = await requireMutation(req, res);
@@ -14,7 +12,7 @@ export default async function AddRating(req: NextApiRequest, res: NextApiRespons
     const rating = numberParam(req.query.rating, 0, 10);
     const comment = textParam(req.query.comment, 2000);
 
-    if (!itemid || !itemname || !type || !TYPES.test(type) || !image || !isHttpUrl(image) || rating === null) {
+    if (!itemid || !itemname || !type || !ITEM_TYPES.has(type) || !image || !isHttpUrl(image) || rating === null) {
         res.status(400).json({ message: "Invalid rating payload" });
         return;
     }

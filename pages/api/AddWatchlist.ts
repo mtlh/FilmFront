@@ -1,7 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
-import { isHttpUrl, requireMutation, stringParam } from "../../functions/apiAuth";
-
-const TYPES = /^[a-z]{3,16}$/;
+import { isHttpUrl, ITEM_TYPES, requireMutation, stringParam } from "../../functions/apiAuth";
 
 export default async function AddWatchlist(req: NextApiRequest, res: NextApiResponse<any>) {
     const auth = await requireMutation(req, res);
@@ -12,7 +10,7 @@ export default async function AddWatchlist(req: NextApiRequest, res: NextApiResp
     const image = stringParam(req.query.image, 500);
     const type = stringParam(req.query.type, 16);
 
-    if (!itemid || !itemname || !type || !TYPES.test(type) || !image || !isHttpUrl(image)) {
+    if (!itemid || !itemname || !type || !ITEM_TYPES.has(type) || !image || !isHttpUrl(image)) {
         res.status(400).json({ message: "Invalid watchlist payload" });
         return;
     }

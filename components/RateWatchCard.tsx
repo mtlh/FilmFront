@@ -1,13 +1,29 @@
 import router from "next/router";
 import { useState } from "react";
 
+const ITEM_ROUTES: Record<string, string> = {
+    movie: "/movie/",
+    tv: "/tv/",
+    person: "/person/",
+    collection: "/collection/",
+};
+
 export function RatingWatchCard ({type, itemdata, height} : any) {
     const [movie_loading, setMovieLoading] = useState("test");
+    const openItem = () => {
+        if (!itemdata) return;
+
+        const base = ITEM_ROUTES[String(itemdata.type)];
+        if (!base) return;
+
+        setMovieLoading(itemdata.itemname);
+        router.push(base + encodeURIComponent(String(itemdata.itemid)));
+    };
     return (
         <>
             <div className={"relative flex flex-col p-2 break-words shadow-soft-xl rounded-2xl bg-clip-border min-w-full" + height}>
                 <div className="relative h-40 w-full overflow-hidden bg-cover rounded-xl bg-no-repeat bg-center hover:scale-105 transition" style={{backgroundImage: "url(" + itemdata.image + ")"}} 
-                    onClick={() => {setMovieLoading(itemdata.itemname); router.push("/" + itemdata.type + "/" + itemdata.itemid)}}>
+                    onClick={openItem}>
                     <span className="absolute top-0 left-0 w-full h-full bg-center bg-cover bg-gradient-to-tl from-gray-900 to-slate-800 opacity-80"></span>
                     {movie_loading == itemdata.itemname.toString() ?
                         <>
