@@ -40,7 +40,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                     </div>
                     <button onClick={() => router.push("/")}>
                         <div className="flex items-center" aria-label="Home" role="img">
-                            <Image className="cursor-pointer w-9 h-9 sm:w-auto" src="/movie.png" alt="FilmFront" width={36} height={36} priority />
+                            <Image className="cursor-pointer w-9 h-9 sm:w-auto" src="/movie.png" alt="" width={36} height={36} />
                             <p className="ml-2 lg:ml-4 text-3xl font-bold invisible text-white md:visible"><span className="text-blue-500">Film</span>Front</p>
                         </div>
                     </button>

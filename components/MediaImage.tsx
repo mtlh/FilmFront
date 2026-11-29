@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 type BaseProps = {
   src?: string | null;
@@ -21,6 +22,14 @@ const OPTIMIZABLE_HOSTS = new Set([
   "ia.media-imdb.com",
   "images.ctfassets.net",
 ]);
+
+const fillStyles: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
+};
 
 function isOptimizable(src: string) {
   if (!src.startsWith("http")) return false;
@@ -49,6 +58,11 @@ export function MediaImage(props: Props) {
   if (!isOptimizable(src)) {
     const width = "width" in props ? props.width : undefined;
     const height = "height" in props ? props.height : undefined;
+
+    // A requested `fill` still has to cover its positioned parent, even when
+    // the host is not optimisable (e.g. ui-avatars fallback backdrops).
+    const fillStyle = props.fill ? fillStyles : undefined;
+
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -57,6 +71,7 @@ export function MediaImage(props: Props) {
         width={width}
         height={height}
         className={className}
+        style={fillStyle}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}

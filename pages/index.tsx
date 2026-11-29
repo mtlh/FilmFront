@@ -87,7 +87,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                 {movie_loading.toString() == movie_item1[2].toString() ?
                                     <>
                                         <button onClick={() => {setMovieLoading(movie_item1[2].toString()); router.push("/movie/" + movie_item1[2])}}>
-                                            <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill priority sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
+                                            <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
                                         </button>
                                         <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
                                             <svg aria-hidden="true" className="inline w-14 h-14 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-500" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +100,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                     :
                                     <>
                                         <button onClick={() => {setMovieLoading(movie_item1[2].toString()); router.push("/movie/" + movie_item1[2])}}>
-                                            <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
+                                            <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill priority sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
                                         </button>
                                     </>
                                 }

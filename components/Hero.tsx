@@ -87,7 +87,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
         <>
             <main>
                 <div className="relative px-6 lg:px-8 min-h-screen">
-                    <MediaImage src={backdrop_img} alt="" fill priority sizes="100vw" className="object-cover object-center" />
+                    <MediaImage src={main.backdrop_path ? backdrop_img : null} alt="" fill priority sizes="100vw" className="object-cover object-center" />
                     <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
                 <div className="relative grid grid-cols-6 mx-auto max-w-6xl pt-2 pb-32 md:pt-10 sm:pb-40 items-stretch">
                         <MediaImage src={poster_img} alt={name?.toString()} width={500} height={750} className="w-100 h-auto invisible md:visible md:rounded-l-3xl md:col-span-2" />

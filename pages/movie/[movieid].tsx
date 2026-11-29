@@ -13,7 +13,8 @@ import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
 import { Collection } from '../../components/Collection';
 import { Hero } from '../../components/Hero';
-import { compareSecondColumn } from '../../functions/SortSecond';import { baseimg } from '../../functions/baseimg';
+import { compareSecondColumn } from '../../functions/SortSecond';
+import { baseimg } from '../../functions/baseimg';
 import { isDateWithin5Days } from '../../functions/checkDate';
 
 export const getServerSideProps = async (ctx: any) => {
