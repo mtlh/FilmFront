@@ -59,17 +59,21 @@ function currentMonth() {
  * is released and matches zero rows. Without this, every instance could pass a
  * plain read-then-write check and each fire ~38 TMDb requests.
  */
-async function claimRefresh(supabase: SupabaseClient, month: string): Promise<{ claimed: boolean; previousMonth: string | null }> {
+type RefreshClaim = { claimed: boolean; previousMonth: string; created: boolean };
+
+const NO_CLAIM: RefreshClaim = { claimed: false, previousMonth: "", created: false };
+
+async function claimRefresh(supabase: SupabaseClient, month: string): Promise<RefreshClaim> {
     const { data: existing, error } = await supabase.from("top500").select("month").eq("id", 1).maybeSingle();
 
     if (error) {
         console.error("refreshTop500 lookup failed", error.message);
-        return { claimed: false, previousMonth: null };
+        return NO_CLAIM;
     }
 
-    const previousMonth = typeof existing?.month === "string" ? existing.month : null;
-    if (previousMonth === month) {
-        return { claimed: false, previousMonth };
+    const previousMonth = typeof existing?.month === "string" ? existing.month : "";
+    if (existing && previousMonth === month) {
+        return { claimed: false, previousMonth, created: false };
     }
 
     if (existing) {
@@ -77,15 +81,15 @@ async function claimRefresh(supabase: SupabaseClient, month: string): Promise<{ 
             .from("top500")
             .update({ month: month })
             .eq("id", 1)
-            .eq("month", previousMonth ?? "")
+            .eq("month", previousMonth)
             .select("id");
 
         if (claimError) {
             console.error("refreshTop500 claim failed", claimError.message);
-            return { claimed: false, previousMonth };
+            return { claimed: false, previousMonth, created: false };
         }
 
-        return { claimed: (data?.length ?? 0) > 0, previousMonth };
+        return { claimed: (data?.length ?? 0) > 0, previousMonth, created: false };
     }
 
     const { data, error: claimError } = await supabase
@@ -95,18 +99,20 @@ async function claimRefresh(supabase: SupabaseClient, month: string): Promise<{ 
 
     if (claimError) {
         console.error("refreshTop500 claim failed", claimError.message);
-        return { claimed: false, previousMonth };
+        return NO_CLAIM;
     }
 
-    return { claimed: (data?.length ?? 0) > 0, previousMonth };
+    return { claimed: (data?.length ?? 0) > 0, previousMonth, created: true };
 }
 
-async function releaseClaim(supabase: SupabaseClient, month: string, previousMonth: string | null) {
-    const { error } = await supabase
-        .from("top500")
-        .update({ month: previousMonth ?? "" })
-        .eq("id", 1)
-        .eq("month", month);
+async function releaseClaim(supabase: SupabaseClient, month: string, claim: RefreshClaim) {
+    // A placeholder row we created must be removed, otherwise trivia would see
+    // an empty cache (and crash/redirect) until a later retry succeeds.
+    const query = claim.created
+        ? supabase.from("top500").delete().eq("id", 1).eq("month", month)
+        : supabase.from("top500").update({ month: claim.previousMonth }).eq("id", 1).eq("month", month);
+
+    const { error } = await query;
 
     if (error) {
         console.error("refreshTop500 claim release failed", error.message);
@@ -123,8 +129,8 @@ async function runRefresh(): Promise<boolean> {
     const supabase = createPagesBrowserClient();
     const month = currentMonth();
 
-    const { claimed, previousMonth } = await claimRefresh(supabase, month);
-    if (!claimed) {
+    const claim = await claimRefresh(supabase, month);
+    if (!claim.claimed) {
         return false;
     }
 
@@ -176,17 +182,28 @@ async function runRefresh(): Promise<boolean> {
         }
     } catch (error) {
         console.error("refreshTop500 fetch failed", error instanceof Error ? error.message : error);
-        await releaseClaim(supabase, month, previousMonth);
+        await releaseClaim(supabase, month, claim);
         return false;
     }
 
-    const { error: saveError } = await supabase
+    // Conditional write: only the instance that still owns the claim (month
+    // unchanged) may publish the result, so a run spanning a month rollover
+    // cannot overwrite a newer refresh.
+    const { data: saved, error: saveError } = await supabase
         .from("top500")
-        .upsert({ id: 1, movie: movieArr, tv: tvArr, month: month }, { onConflict: "id" });
+        .update({ movie: movieArr, tv: tvArr, month: month })
+        .eq("id", 1)
+        .eq("month", month)
+        .select("id");
 
     if (saveError) {
         console.error("refreshTop500 save failed", saveError.message);
-        await releaseClaim(supabase, month, previousMonth);
+        await releaseClaim(supabase, month, claim);
+        return false;
+    }
+
+    if (!saved || saved.length === 0) {
+        // Another refresh took over the row; discard this result.
         return false;
     }
 

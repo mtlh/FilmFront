@@ -55,6 +55,17 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
     // @ts-ignore
     let movie = top500.movie; let tv = top500.tv;
 
+    // A refresh holds a placeholder row with empty lists while it fetches;
+    // redirect instead of rendering an incomplete cache.
+    if (!Array.isArray(movie) || !Array.isArray(tv) || movie.length === 0 || tv.length === 0) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/",
+            }
+        }
+    }
+
     let movie_count = 0; let tv_count = 0;
     for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
     movie_count = movie_count-1; tv_count = tv_count-1;
