@@ -14,14 +14,20 @@ export default async function SaveAvatar(req: NextApiRequest, res: NextApiRespon
         return;
     }
 
-    const { error } = await auth.supabase
+    const { data, error } = await auth.supabase
         .from("user_nicknames")
         .update({ avatar: avatar })
-        .eq("userid", auth.userId);
+        .eq("userid", auth.userId)
+        .select("userid");
 
     if (error) {
         console.error("SaveAvatar failed", error.message);
         res.status(500).json({ message: "Failed to save avatar" });
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        res.status(404).json({ message: "Profile not found" });
         return;
     }
 

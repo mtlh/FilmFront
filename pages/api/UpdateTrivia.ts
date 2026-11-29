@@ -59,6 +59,7 @@ export default async function UpdateTrivia(req: NextApiRequest, res: NextApiResp
     history.push(answer);
 
     let correct = 0;
+    let total = 0;
     for (const entry of history) {
         let parsed: unknown = entry;
         if (typeof entry === "string") {
@@ -68,12 +69,14 @@ export default async function UpdateTrivia(req: NextApiRequest, res: NextApiResp
                 continue;
             }
         }
-        if (isAnswer(parsed) && parsed.correct) {
+        if (!isAnswer(parsed)) continue;
+
+        total += 1;
+        if (parsed.correct) {
             correct += 1;
         }
     }
 
-    const total = history.length;
     const overall_percent = total > 0 ? (correct / total) * 100 : 0;
 
     const { error: saveError } = await auth.supabase

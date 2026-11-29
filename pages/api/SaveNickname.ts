@@ -12,14 +12,20 @@ export default async function SaveNickname(req: NextApiRequest, res: NextApiResp
         return;
     }
 
-    const { error } = await auth.supabase
+    const { data, error } = await auth.supabase
         .from("user_nicknames")
         .update({ nickname: nickname })
-        .eq("userid", auth.userId);
+        .eq("userid", auth.userId)
+        .select("userid");
 
     if (error) {
         console.error("SaveNickname failed", error.message);
         res.status(500).json({ message: "Failed to save nickname" });
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        res.status(404).json({ message: "Profile not found" });
         return;
     }
 
