@@ -21,12 +21,6 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
         data: { session },
     } = await supabase.auth.getSession()
 
-    let UserData = await getAvatarName(session);
-    // @ts-ignore
-    let username = UserData.username;
-    // @ts-ignore
-    let avatar = UserData.avatar;
-
     if (!session) {
         return {
             redirect: {
@@ -71,6 +65,12 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
     let movie_count = 0; let tv_count = 0;
     for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
     movie_count = movie_count-1; tv_count = tv_count-1;
+
+    const UserData = await getAvatarName(session, supabase);
+    // @ts-ignore
+    let username = UserData.username;
+    // @ts-ignore
+    let avatar = UserData.avatar;
 
     return {
         props: {

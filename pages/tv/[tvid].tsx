@@ -23,16 +23,26 @@ import { Hero } from '../../components/Hero';
 import { MediaImage } from '../../components/MediaImage';
 import { compareSecondColumn } from '../../functions/SortSecond';
 import { isDateWithin5Days } from '../../functions/checkDate';
+import { tmdb } from '../../functions/tmdb';
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export const getServerSideProps = async (ctx: any) => {
     const supabase = createPagesServerClient(ctx);
-    const {
-        data: { session },
-    } = await supabase.auth.getSession();
+    const tvid = ctx.query.tvid;
 
-    let UserData = await getAvatarName(session);
+    const [{ data: { session } }, langquery, itemresponse] = await Promise.all([
+        supabase.auth.getSession(),
+        supabase.from('store_api').select().eq("created_at", new Date().toDateString()),
+        supabase.from('itemresponse').select().eq("id", tvid).eq("type", "tv"),
+    ]);
+
+    const [UserData, is_watchlist, is_rating] = await Promise.all([
+        getAvatarName(session, supabase),
+        supabase.from('watchlist').select().eq("itemid", tvid).eq("userid", session?.user.id.toString()).eq("type", "tv"),
+        supabase.from('rating').select().eq("itemid", tvid).eq("userid", session?.user.id.toString()).eq("type", "tv"),
+    ]);
+
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore
@@ -43,50 +53,45 @@ export const getServerSideProps = async (ctx: any) => {
         isloggedin = true;
     }
 
-    let { data } = await supabase.from('store_api').select().eq("created_at", new Date().toDateString());
     let already_exists = false;
-    let response = "";
+    let response: any = "";
     // @ts-ignore
-    try {already_exists = (data[0].created_at == new Date().toDateString()); response = data[0];} catch {already_exists = false;}
+    try {already_exists = (langquery.data[0].created_at == new Date().toDateString()); response = langquery.data[0];} catch {already_exists = false;}
     if (already_exists == false) {
-        response = await fetch('https://api.themoviedb.org/3/configuration/languages' + "?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
+        response = await tmdb("configuration/languages", { language: "en-US" }, 86400);
         await supabase.from('store_api').upsert({ id: 1, created_at: new Date().toDateString(), content: response}).eq("id", 1)
     }
 
-    // Fetch data from external API
-    const tvid = ctx.query.tvid;
-    let itemresponse = await supabase.from('itemresponse').select().eq("id", tvid).eq("type", "tv");
-    let main= null;
-    let videos= null;
-    let recommend= null;
-    let credits= null;
-    if (itemresponse.data?.toString() != "[]" && itemresponse.data?.[0]?.lastupdate && isDateWithin5Days(new Date(itemresponse.data![0].lastupdate)))
+    let main: any = null;
+    let videos: any = null;
+    let recommend: any = null;
+    let credits: any = null;
+    const cached = itemresponse.data?.[0];
+    if (itemresponse.data?.toString() != "[]" && cached?.lastupdate && isDateWithin5Days(new Date(cached.lastupdate)))
     {
-        main = itemresponse.data![0].main; 
-        credits = itemresponse.data![0].credits; 
-        recommend = itemresponse.data![0].recommend; 
-        videos = itemresponse.data![0].videos;
+        main = cached.main; 
+        credits = cached.credits; 
+        recommend = cached.recommend; 
+        videos = cached.videos;
     } 
     else 
     {
-        main = await fetch("https://api.themoviedb.org/3/tv/" + tvid + "?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-        credits = await fetch("https://api.themoviedb.org/3/tv/" + tvid + "/credits?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-        recommend = await fetch("https://api.themoviedb.org/3/tv/" + tvid + "/recommendations?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-        videos = await fetch("https://api.themoviedb.org/3/tv/" + tvid + "/videos?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());   
+        [main, credits, recommend, videos] = await Promise.all([
+            tmdb(`tv/${tvid}`),
+            tmdb(`tv/${tvid}/credits`),
+            tmdb(`tv/${tvid}/recommendations`),
+            tmdb(`tv/${tvid}/videos`),
+        ]);
         await supabase.from('itemresponse').upsert({ id: tvid, type: "tv", main: main, credits: credits, recommend: recommend, videos: videos, lastupdate: new Date()})
     }
 
-    // @ts-ignore
-    let is_watchlist = await supabase.from('watchlist').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "tv");
     let watchlist_bool = false;
     // @ts-ignore
     if (is_watchlist.data?.length > 0) {
         watchlist_bool = true;
     }
 
-    // @ts-ignore
-    let is_rating = await supabase.from('rating').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "tv");
-    let rating_bool = false;
+    let rating_bool: any = false;
     // @ts-ignore
     if (is_rating.data?.length > 0) {rating_bool = is_rating.data[0];};
 

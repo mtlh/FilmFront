@@ -14,30 +14,30 @@ import { ToastContainer, toast } from 'react-toastify';
 import Nav from '../../components/Nav';
 import { MediaImage } from '../../components/MediaImage';
 import { getAvatarName } from '../../functions/getAvatarName';
+import { tmdb } from '../../functions/tmdb';
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export const getServerSideProps = async (ctx: any) => {
     // Create authenticated Supabase Client
     const supabase = createPagesServerClient(ctx);
-    // Check if we have a session
-    const {
-        data: { session },
-    } = await supabase.auth.getSession()
+    const type = "multi";
 
-    let UserData = await getAvatarName(session);
+    // The list row, session and trending fallback are independent requests.
+    const [{ data: { session } }, { data }, movie] = await Promise.all([
+        supabase.auth.getSession(),
+        supabase
+            .from('listcontent')
+            .select('userid, created, name, summary, item_imgs, item_names')
+            .eq('listid', ctx.query.listid),
+        tmdb("trending/movie/week"),
+    ]);
+
+    let UserData = await getAvatarName(session, supabase);
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore
     let avatar = UserData.avatar;
-
-    const movie = await fetch("https://api.themoviedb.org/3/trending/movie/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-    const type = "multi";
-
-    let { data } = await supabase
-        .from('listcontent')
-        .select('userid, created, name, summary, item_imgs, item_names')
-        .eq('listid', ctx.query.listid)
 
     if (data == null) {
         return {

@@ -6,25 +6,25 @@ import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
 import { GetServerSidePropsContext } from "next";
 import Nav from "../components/Nav";
 import { MediaImage } from "../components/MediaImage";
+import { tmdb } from "../functions/tmdb";
 import router from "next/router";
 import { getAvatarName } from "../functions/getAvatarName";
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
-    // Fetch data from external API
-    const movie = await fetch("https://api.themoviedb.org/3/trending/movie/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString() + "&language=en-US&include_adult=false").then((response) => response.json());
-    const tv = await fetch("https://api.themoviedb.org/3/trending/tv/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString() + "&language=en-US&include_adult=false").then((response) => response.json());
-    const people = await fetch("https://api.themoviedb.org/3/trending/person/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString() + "&language=en-US&include_adult=false").then((response) => response.json());
     // Pass data to the page via props
     const supabase = createPagesServerClient(ctx);
 
-    // Check if we have a session
-    const {
-        data: { session },
-    } = await supabase.auth.getSession()
+    // Fire the three catalogue requests and the session lookup together.
+    const [movie, tv, people, { data: { session } }] = await Promise.all([
+        tmdb("trending/movie/week", { include_adult: false }),
+        tmdb("trending/tv/week", { include_adult: false }),
+        tmdb("trending/person/week", { include_adult: false }),
+        supabase.auth.getSession(),
+    ]);
 
-    let UserData = await getAvatarName(session);
+    let UserData = await getAvatarName(session, supabase);
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore

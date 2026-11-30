@@ -12,18 +12,17 @@ import Nav from "../components/Nav";
 import { apiGet } from "../functions/api";
 import { MediaImage } from "../components/MediaImage";
 import { getAvatarName } from "../functions/getAvatarName";
+import { tmdb } from "../functions/tmdb";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
-    // Fetch data from external API
-    const movie = await fetch("https://api.themoviedb.org/3/trending/tv/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-    const type = "tv";
     const supabase = createPagesServerClient(ctx)
-    // Check if we have a session
-    const {
-        data: { session },
-    } = await supabase.auth.getSession()
+    const type = "tv";
+    const [movie, { data: { session } }] = await Promise.all([
+        tmdb("trending/tv/week", { include_adult: false }),
+        supabase.auth.getSession(),
+    ]);
 
-    let UserData = await getAvatarName(session);
+    let UserData = await getAvatarName(session, supabase);
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore

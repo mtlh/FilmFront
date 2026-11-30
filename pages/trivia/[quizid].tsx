@@ -21,7 +21,7 @@ export const getServerSideProps = async (ctx: any) => {
         data: { session },
     } = await supabase.auth.getSession()
 
-    let UserData = await getAvatarName(session);
+    let UserData = await getAvatarName(session, supabase);
     // @ts-ignore
     let username = UserData.username;
     // @ts-ignore

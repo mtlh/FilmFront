@@ -13,21 +13,25 @@ import { toast } from 'react-toastify';
 import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from '../../functions/getAvatarName';
+import { tmdb } from '../../functions/tmdb';
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData>) {
-    // Fetch data from external API
     const collectionid = ctx.query.collectionid;
-    const main = await fetch("https://api.themoviedb.org/3/collection/" + collectionid + "?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString()).then((response) => response.json());
-    // Pass data to the page via props
     const supabase = createPagesServerClient(ctx)
-    // Check if we have a session
-    const {
-        data: { session },
-    } = await supabase.auth.getSession();
 
-    let UserData = await getAvatarName(session);
+    const [main, { data: { session } }] = await Promise.all([
+        tmdb(`collection/${collectionid}`),
+        supabase.auth.getSession(),
+    ]);
+
+    const [UserData, is_watchlist, is_rating] = await Promise.all([
+        getAvatarName(session, supabase),
+        supabase.from('watchlist').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "collection"),
+        supabase.from('rating').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "collection"),
+    ]);
+
     let username = UserData.username;
     let avatar = UserData.avatar;
 
@@ -36,18 +40,16 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext<ParsedUr
         isloggedin = true;
     }
 
-     let is_watchlist = await supabase.from('watchlist').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "collection");
      let watchlist_bool = false;
      // @ts-ignore
      if (is_watchlist.data?.length > 0) {
          watchlist_bool = true;
      }
  
-     let is_rating = await supabase.from('rating').select().eq("itemid", main.id).eq("userid", session?.user.id.toString()).eq("type", "collection");
-     let rating_bool = false;
+     let rating_bool: any = false;
      // @ts-ignore
      if (is_rating.data?.length > 0) {rating_bool = is_rating.data[0];};
-     
+      
     return { props: { main, isloggedin, username, avatar, watchlist_bool, rating_bool } }
 }
 
