@@ -6,6 +6,7 @@ import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
 import { GetServerSidePropsContext } from "next";
 import router from "next/router";
 import { useState } from "react";
+import Link from "next/link";
 import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from "../../functions/getAvatarName";
@@ -113,14 +114,14 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(movie[4].toString()); router.push(movie[6])}}>
+                    <Link href={movie[6].toString()} onClick={() => setMovieLoading(movie[4].toString())}>
                         <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {movie[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>
@@ -173,14 +174,14 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                 </>
                 :
                 <>
-                    <button onClick={() => {setMovieLoading(movie[4].toString()); router.push(movie[6])}}>
+                    <Link href={movie[6].toString()} onClick={() => setMovieLoading(movie[4].toString())}>
                         <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                             <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                 {movie[0]}
                             </span>
                         </div>
-                    </button>
+                    </Link>
                 </>
             }
         </div>
@@ -288,7 +289,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                                                 <div className="modal-box m-auto max-w-2xl text-left">
                                                     <p className='pb-4 font-bold text-xl text-black'>Rate '{main.name}'</p>
                                                     <p className='pb-4 font-normal text-md text-black'>Score: {ratingRange}</p>
-                                                    <input type="range" min="0" max="10" className="range range-primary p-4 ring-1 ring-slate-700 mb-4 " step="0.1" value={ratingRange} onChange={(e) => RatingChange(e.target.value)} />
+                                                    <input type="range" min="0" max="10" aria-label="Rating out of 10" className="range range-primary p-4 ring-1 ring-slate-700 mb-4 " step="0.1" value={ratingRange} onChange={(e) => RatingChange(e.target.value)} />
                                                     <p className='pb-4 font-normal text-md text-black'>Your comment:</p>
                                                     <div className="mb-3 text-left m-auto w-full">
                                                         <div className="input-group items-stretch w-full mb-6">
@@ -302,14 +303,14 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                                                         {session && rating_bool != false ?
                                                             <button
                                                                 onClick={() => AddRating(session.user.id, main.id, main.name, poster_img, "person", currentinput, ratingRange)}
-                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
+                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
                                                             >
                                                                 Update Rating
                                                             </button>
                                                             :
                                                             <button
                                                                 onClick={() => AddRating(session.user.id, main.id, main.name, poster_img, "person", currentinput, ratingRange)}
-                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
+                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
                                                             >
                                                                 Create Rating
                                                             </button>
@@ -317,7 +318,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                                                         {session && rating_bool != false &&
                                                             <button
                                                                 onClick={() => DeleteRating(session.user.id, main.id, main.name, poster_img, "person", currentinput, ratingRange)}
-                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
+                                                                className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
                                                             >
                                                                 Delete Existing Rating
                                                             </button>
@@ -331,7 +332,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                                     {session && watchlist_bool == false &&
                                         <button
                                             onClick={() => AddWatchlist(session.user.id, main.id, main.name, poster_img, "person")}
-                                            className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
+                                            className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition"
                                         >
                                             Watchlist+
                                         </button>
@@ -339,18 +340,18 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                                     {session && watchlist_bool == true &&
                                         <button
                                             onClick={() => RemoveWatchlist(session.user.id, main.id, "person")}
-                                            className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
+                                            className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition"
                                         >
                                             Watchlist-
                                         </button>
                                     }
                                     {session && rating_bool != false &&
-                                        <label htmlFor="my-modal" className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition">
+                                        <label htmlFor="my-modal" className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-red-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-red-300 ease-in-out transition">
                                             Rating-
                                         </label>
                                     }
                                     {session && rating_bool == false &&
-                                        <label htmlFor="my-modal" className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-500 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition">
+                                        <label htmlFor="my-modal" className="text-center inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 bg-green-700 text-white shadow-md hover:scale-110 hover:text-black hover:bg-green-300 ease-in-out transition">
                                             Rating+
                                         </label>
                                     }
@@ -359,7 +360,6 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                         </div>
                     </div>
                 </div>
-            </main>
             <div className="grid sm:grid-cols-1 md:grid-cols-1 max-w-6xl m-auto mt-6 pb-40">
                 <div className="" ref={parent}>
                     <div className="group cursor-pointer relative p-2 grid grid-cols-1 text-left items-stretch mt-6">
@@ -402,6 +402,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                     </div>
                 </div>
             </div>
+            </main>
             <ToastContainer
                 position="bottom-right"
                 autoClose={2000}

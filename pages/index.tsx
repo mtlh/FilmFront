@@ -10,7 +10,6 @@ import { getAvatarName } from "../functions/getAvatarName";
 import { tmdb } from "../functions/tmdb";
 import { MediaImage } from "../components/MediaImage";
 import { useState } from "react";
-import router from "next/router";
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     // Create authenticated Supabase Client
@@ -71,6 +70,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <section>
                 <div className="bg-black text-white max-w-sm md:max-w-6xl m-auto">
                     <div className="container mx-auto flex flex-col md:flex-row items-center my-6 md:my-10">
@@ -79,7 +79,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                             <p className="text-sm md:text-lg text-gray-50 mb-4">Explore your favourite movies and
                                 login now to watchlist the upcoming, rate watched shows and share lists to others.</p>
                             <Link href="/trending"
-                                className="bg-transparent hover:bg-blue-600 text-blue-600 hover:text-black rounded shadow hover:shadow-lg py-2 px-4 border border-blue-600 hover:border-transparent">
+                                className="bg-transparent hover:bg-blue-600 text-blue-400 hover:text-black rounded shadow hover:shadow-lg py-2 px-4 border border-blue-600 hover:border-transparent">
                                 View Trending
                             </Link>
                         </div>
@@ -87,9 +87,9 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                             <div className="h-72 md:h-96 relative md:ml-3">
                                 {movie_loading.toString() == movie_item1[2].toString() ?
                                     <>
-                                        <button onClick={() => {setMovieLoading(movie_item1[2].toString()); router.push("/movie/" + movie_item1[2])}}>
+                                        <Link href={"/movie/" + movie_item1[2]} onClick={() => setMovieLoading(movie_item1[2].toString())} className="absolute inset-0">
                                             <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
-                                        </button>
+                                        </Link>
                                         <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
                                             <svg aria-hidden="true" className="inline w-14 h-14 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-500" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -100,9 +100,9 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                     </>
                                     :
                                     <>
-                                        <button onClick={() => {setMovieLoading(movie_item1[2].toString()); router.push("/movie/" + movie_item1[2])}}>
+                                        <Link href={"/movie/" + movie_item1[2]} onClick={() => setMovieLoading(movie_item1[2].toString())} className="absolute inset-0">
                                             <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill priority sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
-                                        </button>
+                                        </Link>
                                     </>
                                 }
                             </div>
@@ -245,9 +245,9 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                         <div className="h-80 md:h-96 relative">
                             {movie_loading.toString() == movie_item2[2].toString() ?
                                 <>
-                                    <button onClick={() => {setMovieLoading(movie_item2[2].toString()); router.push("/movie/" + movie_item2[2])}}>
+                                    <Link href={"/movie/" + movie_item2[2]} onClick={() => setMovieLoading(movie_item2[2].toString())} className="absolute inset-0">
                                         <MediaImage src={movie_item2[1]} alt={movie_item2[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
-                                    </button>
+                                    </Link>
                                     <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
                                         <svg aria-hidden="true" className="inline w-14 h-14 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-500" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -258,9 +258,9 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                 </>
                                 :
                                 <>
-                                    <button onClick={() => {setMovieLoading(movie_item2[2].toString()); router.push("/movie/" + movie_item2[2])}}>
+                                    <Link href={"/movie/" + movie_item2[2]} onClick={() => setMovieLoading(movie_item2[2].toString())} className="absolute inset-0">
                                         <MediaImage src={movie_item2[1]} alt={movie_item2[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
-                                    </button>
+                                    </Link>
                                 </>
                             }
                         </div>
@@ -314,6 +314,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                     </div>
                 </div>
             </section>
+            </main>
         </>
     )
 }

@@ -141,6 +141,7 @@ export default function Rating({userwatchlist, loggedin, username, avatar}: any)
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <div className='grid p-2 sm:grid-cols-1 md:grid-cols-1 mt-6 m-auto text-center'>
                 {!session ? (
                     <>
@@ -176,7 +177,7 @@ export default function Rating({userwatchlist, loggedin, username, avatar}: any)
                                     </div>
                                     <div>
                                         <p className="label-text text-white text-lg text-left">Sort By:</p>
-                                        <select className="select select-ghost w-full text-left mt-4 text-md font-normal" value={sortValue} onChange={(e) => run_sort_check(e.target.value, userwatchlist_movie, userwatchlist_tv, userwatchlist_people, userwatchlist_collection)}>
+                                        <select aria-label="Sort by" className="select select-ghost w-full text-left mt-4 text-md font-normal" value={sortValue} onChange={(e) => run_sort_check(e.target.value, userwatchlist_movie, userwatchlist_tv, userwatchlist_people, userwatchlist_collection)}>
                                             <option value="New">Newest</option>
                                             <option value="A-Z">A-Z</option>
                                             <option value="Z-A">Z-A</option>
@@ -220,6 +221,7 @@ export default function Rating({userwatchlist, loggedin, username, avatar}: any)
                     </>
                 )}
             </div>
+            </main>
         </>
     )
 }

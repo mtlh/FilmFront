@@ -109,6 +109,7 @@ export default function Login({loggedin, movie_item, username, avatar, callback}
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <div className='grid sm:grid-cols-1 md:grid-cols-1 m-auto text-center relative min-h-screen'>
                 <MediaImage src={movie_item[1].toString()} alt="" fill priority sizes="100vw" className="object-cover object-center" />
                 <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
@@ -136,6 +137,7 @@ export default function Login({loggedin, movie_item, username, avatar, callback}
                     )}
                 </div>
             </div>
+            </main>
         </>
     )
 }

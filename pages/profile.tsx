@@ -120,6 +120,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <div className='grid p-2 sm:grid-cols-1 md:grid-cols-1 mt-6 m-auto text-center'>
                 {!session ? (
                     <>
@@ -140,25 +141,25 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
                                 <div className="grid grid-cols-2 row-gap-8 md:grid-cols-4">
                                     <div className="text-center md:border-r">
                                         <h6 className="text-4xl font-bold lg:text-5xl xl:text-6xl">{list_stat}</h6>
-                                        <p className="text-sm font-medium tracking-widest text-blue-600 uppercase lg:text-base">
+                                        <p className="text-sm font-medium tracking-widest text-blue-400 uppercase lg:text-base">
                                             Lists
                                         </p>
                                     </div>
                                     <div className="text-center md:border-r">
                                         <h6 className="text-4xl font-bold lg:text-5xl xl:text-6xl">{watchlist_stat}</h6>
-                                        <p className="text-sm font-medium tracking-widest text-blue-600 uppercase lg:text-base">
+                                        <p className="text-sm font-medium tracking-widest text-blue-400 uppercase lg:text-base">
                                             Watchlist
                                         </p>
                                     </div>
                                     <div className="text-center md:border-r">
                                         <h6 className="text-4xl font-bold lg:text-5xl xl:text-6xl">{rating_stat}</h6>
-                                        <p className="text-sm font-medium tracking-widest text-blue-600 uppercase lg:text-base">
+                                        <p className="text-sm font-medium tracking-widest text-blue-400 uppercase lg:text-base">
                                             Ratings
                                         </p>
                                     </div>
                                     <div className="text-center">
                                         <h6 className="text-4xl font-bold lg:text-5xl xl:text-6xl">{trivia_stat}%</h6>
-                                        <p className="text-sm font-medium tracking-widest text-blue-600 uppercase lg:text-base">
+                                        <p className="text-sm font-medium tracking-widest text-blue-400 uppercase lg:text-base">
                                             Trivia
                                         </p>
                                     </div>
@@ -212,6 +213,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
                 pauseOnHover
                 theme="dark"
             />
+            </main>
         </>
     )
 }
