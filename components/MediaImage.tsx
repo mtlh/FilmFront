@@ -18,9 +18,6 @@ type Props =
 // letter-avatar SVGs, Supabase storage) is served untouched.
 const OPTIMIZABLE_HOSTS = new Set([
   "image.tmdb.org",
-  "upload.wikimedia.org",
-  "ia.media-imdb.com",
-  "images.ctfassets.net",
 ]);
 
 const fillStyles: CSSProperties = {

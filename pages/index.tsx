@@ -114,8 +114,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                 <div className="grid grid-cols-3 lg:grid-cols-5">
                     <div className="mb-12 lg:mb-0 mx-auto">
                         <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/220px-Disney%2B_logo.svg.png"
-                        className="img-fluid grayscale" loading="lazy" decoding="async"
+                        src="/logos/disney-plus.png"
+                        className="img-fluid grayscale invert" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="DisneyPlus - logo"
                         />
@@ -123,8 +123,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto">
                         <img
-                        src="https://ia.media-imdb.com/images/M/MV5BMTk3ODA4Mjc0NF5BMl5BcG5nXkFtZTgwNDc1MzQ2OTE@._V1_.png"
-                        className="img-fluid grayscale" loading="lazy" decoding="async"
+                        src="/logos/imdb.png"
+                        className="img-fluid grayscale invert" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Imdb - logo"
                         />
@@ -141,8 +141,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto">
                         <img
-                        src="https://images.ctfassets.net/4cd45et68cgf/7LrExJ6PAj6MSIPkDyCO86/542b1dfabbf3959908f69be546879952/Netflix-Brand-Logo.png?w=200&h=133"
-                        className="img-fluid grayscale" loading="lazy" decoding="async"
+                        src="/logos/netflix.png"
+                        className="img-fluid grayscale invert" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Netflix - logo"
                         />
@@ -150,8 +150,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto mt-2">
                         <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/220px-Amazon_Prime_Video_logo.svg.png"
-                        className="img-fluid grayscale" loading="lazy" decoding="async"
+                        src="/logos/prime-video.png"
+                        className="img-fluid grayscale invert" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Prime Video - logo"
                         />
@@ -159,8 +159,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto mt-2">
                         <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/HBO_Max_Logo.svg/220px-HBO_Max_Logo.svg.png"
-                        className="img-fluid grayscale" loading="lazy" decoding="async"
+                        src="/logos/hbo-max.png"
+                        className="img-fluid grayscale invert" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="HBO Max - logo"
                         />
