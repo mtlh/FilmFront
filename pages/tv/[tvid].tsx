@@ -14,7 +14,7 @@ const Videos = dynamic(
         loading: () => <div className="h-72 animate-pulse rounded-xl bg-zinc-800" aria-hidden="true" />,
     }
 );
-import { createPagesServerClient } from '@supabase/auth-helpers-nextjs';
+import { createSupabaseServerClient } from '../../functions/supabaseClient';
 import Nav from '../../components/Nav';
 import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
@@ -28,7 +28,7 @@ import { tmdb } from '../../functions/tmdb';
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export const getServerSideProps = async (ctx: any) => {
-    const supabase = createPagesServerClient(ctx);
+    const supabase = createSupabaseServerClient(ctx);
     const tvid = ctx.query.tvid;
 
     const [{ data: { session } }, langquery, itemresponse] = await Promise.all([

@@ -3,13 +3,11 @@ import 'react-toastify/dist/ReactToastify.css';
 import type { AppProps } from 'next/app';
 
 import Head from 'next/head';
-import { createPagesBrowserClient } from '@supabase/auth-helpers-nextjs';
-import { SessionContextProvider, Session } from '@supabase/auth-helpers-react';
-import { useState } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { SupabaseProvider } from '../components/SupabaseProvider';
 
 
 export default function App({Component, pageProps }: AppProps<{ initialSession: Session}>) {
-  const [supabaseClient] = useState(() => createPagesBrowserClient())
   return (
     <>
       <Head>
@@ -27,14 +25,11 @@ export default function App({Component, pageProps }: AppProps<{ initialSession: 
           <link rel="icon" href="/movie.png" />
           <link rel="apple-touch-icon" href="/movie.png" />
       </Head>
-      <SessionContextProvider
-        supabaseClient={supabaseClient}
-        initialSession={pageProps.initialSession}
-      >
+      <SupabaseProvider initialSession={pageProps.initialSession}>
         <div className='bg-black w-full text-white min-h-screen'>
           <Component {...pageProps} />
         </div>
-      </SessionContextProvider>
+      </SupabaseProvider>
     </>
   )
 }

@@ -4,7 +4,7 @@
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
 import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseServerClient } from '../functions/supabaseClient';
 import { GetServerSidePropsContext } from "next";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -15,7 +15,7 @@ import { getAvatarName } from "../functions/getAvatarName";
 import { tmdb } from "../functions/tmdb";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
-    const supabase = createPagesServerClient(ctx)
+    const supabase = createSupabaseServerClient(ctx)
     const type = "tv";
     const [movie, { data: { session } }] = await Promise.all([
         tmdb("trending/tv/week", { include_adult: false }),

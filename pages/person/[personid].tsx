@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseServerClient } from '../../functions/supabaseClient';
 import { GetServerSidePropsContext } from "next";
 import router from "next/router";
 import { useState } from "react";
@@ -11,13 +11,13 @@ import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from "../../functions/getAvatarName";
 import { tmdb } from "../../functions/tmdb";
-import { useSession } from '@supabase/auth-helpers-react';
+import { useSession } from '../../components/SupabaseProvider';
 import { apiPost } from '../../functions/api';
 import { toast, ToastContainer } from 'react-toastify';
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
     const personid = ctx.query.personid;
-    const supabase = createPagesServerClient(ctx);
+    const supabase = createSupabaseServerClient(ctx);
 
     const [main, credits, { data: { session } }] = await Promise.all([
         tmdb(`person/${personid}`),

@@ -1,8 +1,8 @@
-import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseAnonClient } from './supabaseClient';
 import { Session, SupabaseClient } from "@supabase/supabase-js"
 
 export async function getProfileStats(session: Session | null, supabase?: SupabaseClient) {
-    const client = supabase ?? createPagesBrowserClient();
+    const client = supabase ?? createSupabaseAnonClient();
     const userid = session?.user.id;
 
     // The four counts are independent; issue them together.

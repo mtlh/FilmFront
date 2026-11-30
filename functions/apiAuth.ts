@@ -1,4 +1,4 @@
-import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseServerClient } from './supabaseClient';
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { NextApiRequest, NextApiResponse } from "next";
 
@@ -17,7 +17,7 @@ export const ITEM_TYPES = new Set(["movie", "tv", "person", "collection"]);
  * `userid` supplied by the client to decide who owns a record.
  */
 export async function requireUser(req: NextApiRequest, res: NextApiResponse): Promise<AuthContext | null> {
-    const supabase = createPagesServerClient({ req, res });
+    const supabase = createSupabaseServerClient({ req, res });
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data.user) {

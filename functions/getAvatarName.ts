@@ -1,4 +1,4 @@
-import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseAnonClient } from './supabaseClient';
 import { Session, SupabaseClient } from "@supabase/supabase-js"
 
 const EMPTY = { username: '', avatar: '' };
@@ -8,7 +8,7 @@ export async function getAvatarName (session: Session | null, supabase?: Supabas
 
     // Reuse the request-scoped server client when the caller has one; creating
     // a browser client on the server loses the request's auth cookies.
-    const client = supabase ?? createPagesBrowserClient();
+    const client = supabase ?? createSupabaseAnonClient();
     const { data, error } = await client
         .from('user_nicknames')
         .select('nickname, avatar')

@@ -2,7 +2,7 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable @next/next/no-img-element */
 
-import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseServerClient } from '../functions/supabaseClient';
 import { GetServerSidePropsContext } from "next";
 import Link from "next/link";
 import Nav from "../components/Nav";
@@ -13,7 +13,7 @@ import { useState } from "react";
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     // Create authenticated Supabase Client
-    const supabase = createPagesServerClient(ctx)
+    const supabase = createSupabaseServerClient(ctx)
 
     const [movie, { data: { session } }] = await Promise.all([
         tmdb("trending/movie/week", { include_adult: false }),
