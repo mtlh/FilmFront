@@ -222,6 +222,7 @@ export default function Lists({listcontent, loggedin, serveruser, movie, mediaty
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <div className='grid p-2 sm:grid-cols-1 md:grid-cols-1 mt-6 m-auto justify-center max-w-6xl'>
                 {editbool == false &&
                     <>
@@ -292,6 +293,7 @@ export default function Lists({listcontent, loggedin, serveruser, movie, mediaty
                     </>
                 }
             </div>
+            </main>
         </>
     )
 }

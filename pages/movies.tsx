@@ -123,6 +123,7 @@ export default function MoviesHome( { mediatype, movie, isloggedin, username, av
     return (
         <>
             <Nav isloggedin={isloggedin} username={username} avatar={avatar} />
+            <main>
             <div className="grid p-6 sm:grid-cols-1 md:grid-cols-1 mt-6 max-w-6xl m-auto">
                 <div className="mb-3 justify-center flex text-center m-auto">
                     <div className="input-group grid items-stretch w-full mb-4 grid-cols-6">
@@ -152,6 +153,7 @@ export default function MoviesHome( { mediatype, movie, isloggedin, username, av
                     </div>
                 </div>
             </div>
+            </main>
         </>
     )
 }

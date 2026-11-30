@@ -215,6 +215,7 @@ export default function Trending( { movie, tv, people, isloggedin, username, ava
     return (
         <>
             <Nav isloggedin={isloggedin} username={username} avatar={avatar} />
+            <main>
             <div className="grid p-6 sm:grid-cols-1 md:grid-cols-1 mt-2 max-w-6xl m-auto">
                 <div className="col-span-2">
                     <div className="group cursor-pointer relative p-2 grid grid-cols-1 text-left items-stretch mt-2">
@@ -258,6 +259,7 @@ export default function Trending( { movie, tv, people, isloggedin, username, ava
                     </div>
                 </div>
             </div>
+            </main>
         </>
     )
 }

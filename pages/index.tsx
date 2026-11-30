@@ -70,6 +70,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <section>
                 <div className="bg-black text-white max-w-sm md:max-w-6xl m-auto">
                     <div className="container mx-auto flex flex-col md:flex-row items-center my-6 md:my-10">
@@ -313,6 +314,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                     </div>
                 </div>
             </section>
+            </main>
         </>
     )
 }

@@ -120,6 +120,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <div className='grid p-2 sm:grid-cols-1 md:grid-cols-1 mt-6 m-auto text-center'>
                 {!session ? (
                     <>
@@ -212,6 +213,7 @@ export default function Profile({loggedin, username, avatar, list_stat, watchlis
                 pauseOnHover
                 theme="dark"
             />
+            </main>
         </>
     )
 }

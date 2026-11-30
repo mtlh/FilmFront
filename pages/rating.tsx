@@ -141,6 +141,7 @@ export default function Rating({userwatchlist, loggedin, username, avatar}: any)
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
+            <main>
             <div className='grid p-2 sm:grid-cols-1 md:grid-cols-1 mt-6 m-auto text-center'>
                 {!session ? (
                     <>
@@ -220,6 +221,7 @@ export default function Rating({userwatchlist, loggedin, username, avatar}: any)
                     </>
                 )}
             </div>
+            </main>
         </>
     )
 }
