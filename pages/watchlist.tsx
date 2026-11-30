@@ -153,30 +153,30 @@ export default function Watchlist({userwatchlist, loggedin, username, avatar}: a
                     <>
                         <div className='max-w-sm sm:max-w-xl md:max-w-3xl lg:max-w-6xl m-auto justify-center mb-20'>
                             <div className='bg-slate-900 rounded-lg p-4'>
-                                <div className="form-control grid grid-cols-2 gap-6">
+                                <div className="grid grid-cols-2 gap-6">
                                     <div>
-                                        <p className="label-text text-white text-lg text-left">Include:</p>
+                                        <p className="text-white text-lg text-left">Include:</p>
                                         <div className='grid grid-cols-2 gap-2 mt-4'>
                                             <label className="cursor-pointer label">
-                                                <span className="label-text text-white text-lg">Movie</span>
+                                                <span className="text-white text-lg">Movie</span>
                                                 <input type="checkbox" className="checkbox checkbox-info" checked={checkMovie} name="MovieCheckbox" onChange={(e) => setCheckMovie(!checkMovie)} />
                                             </label>
                                             <label className="cursor-pointer label">
-                                                <span className="label-text text-white text-lg">Tv</span>
+                                                <span className="text-white text-lg">Tv</span>
                                                 <input type="checkbox" className="checkbox checkbox-info" checked={checkTv} name="TvCheckbox" onChange={(e) => setCheckTv(!checkTv)} />
                                             </label>
                                             <label className="cursor-pointer label">
-                                                <span className="label-text text-white text-lg">People</span>
+                                                <span className="text-white text-lg">People</span>
                                                 <input type="checkbox" className="checkbox checkbox-info" checked={checkPeople} name="PeopleCheckbox" onChange={(e) => setCheckPeople(!checkPeople)} />
                                             </label>
                                             <label className="cursor-pointer label">
-                                                <span className="label-text text-white text-lg">Collection</span>
+                                                <span className="text-white text-lg">Collection</span>
                                                 <input type="checkbox" className="checkbox checkbox-info" checked={checkCollection} name="CollectionCheckbox" onChange={(e) => setCheckCollection(!checkCollection)} />
                                             </label>
                                         </div>
                                     </div>
                                     <div>
-                                        <p className="label-text text-white text-lg text-left">Sort By:</p>
+                                        <p className="text-white text-lg text-left">Sort By:</p>
                                         <select aria-label="Sort by" className="select select-ghost w-full text-left mt-4 text-md font-normal" value={sortValue} onChange={(e) => run_sort_check(e.target.value, userwatchlist_movie, userwatchlist_tv, userwatchlist_people, userwatchlist_collection)}>
                                             <option value="New">Newest</option>
                                             <option value="A-Z">A-Z</option>

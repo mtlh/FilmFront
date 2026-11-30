@@ -53,7 +53,7 @@ export default function Recommended ({ recommend, type } : any) {
         <div key={movie[5]} className="group cursor-pointer relative inline-block text-center">
             {movie_loading.toString() == movie[4].toString() ?
                 <>
-                    <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70 grayscale" />
+                    <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-auto grayscale" />
                     <div role="status" className="absolute z-10 left-1/3 right-1/3 top-1/3 bottom-1/3 m-auto">
                         <svg aria-hidden="true" className="inline w-14 h-14 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-500" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -65,9 +65,9 @@ export default function Recommended ({ recommend, type } : any) {
                 :
                 <>
                     <Link href={movie[6].toString()} onClick={() => setMovieLoading(movie[4].toString())}>
-                        <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
+                        <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-auto" />
                         <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                            <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                            <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                 {movie[0]}
                             </span>
                         </div>

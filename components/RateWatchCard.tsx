@@ -29,7 +29,7 @@ export function RatingWatchCard ({type, itemdata, height} : any) {
                 <Link href={href} className="relative block h-40 w-full overflow-hidden rounded-xl hover:scale-105 transition"
                     onClick={openItem}>
                     <MediaImage src={image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-center" />
-                    <span className="absolute top-0 left-0 w-full h-full bg-gradient-to-tl from-gray-900 to-slate-800 opacity-80"></span>
+                    <span className="absolute top-0 left-0 w-full h-full bg-linear-to-tl from-gray-900 to-slate-800 opacity-80"></span>
                     {movie_loading == itemdata.itemname.toString() ?
                         <>
                             <div role="status" className="block z-10 m-auto my-14">

@@ -153,7 +153,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                         <button onClick={() => GetAnswer(triviaArr_range_mov, m[3])}>
                             <MediaImage src={m[2].toString()} alt={m[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                             <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                                <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                                <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                     {m[0]}
                                 </span>
                             </div>
@@ -174,7 +174,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                                 <button onClick={() => GetAnswer(triviaArr_range_mov, m[3])}>
                                     <MediaImage src={m[2].toString()} alt={m[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                     <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                                        <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                                        <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                             {m[0]}
                                         </span>
                                     </div>
@@ -192,7 +192,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                             <button onClick={() => GetAnswer(triviaArr_range_mov, m[3])}>
                                 <MediaImage src={m[2].toString()} alt={m[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                 <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                                    <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                                    <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                         {m[0]}
                                     </span>
                                 </div>
@@ -212,7 +212,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                         <button onClick={() => GetAnswer(triviaArr_range_tv, t[3])}>
                             <MediaImage src={t[2].toString()} alt={t[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                             <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                                <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                                <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                     {t[0]}
                                 </span>
                             </div>
@@ -233,7 +233,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                                 <button onClick={() => GetAnswer(triviaArr_range_tv, t[3])}>
                                     <MediaImage src={t[2].toString()} alt={t[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                     <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                                        <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                                        <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                             {t[0]}
                                         </span>
                                     </div>
@@ -251,7 +251,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                             <button onClick={() => GetAnswer(triviaArr_range_tv, t[3])}>
                                 <MediaImage src={t[2].toString()} alt={t[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                 <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
-                                    <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
+                                    <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-nowrap bg-linear-to-r from-blue-700 to-red-700 shadow-lg">
                                         {t[0]}
                                     </span>
                                 </div>
