@@ -3,11 +3,11 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
-import { Auth, ThemeSupa } from '@supabase/auth-ui-react';
+import AuthPanel from '../../components/AuthPanel';
 import { useRouter } from 'next/router';
 import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
 import { useState } from 'react';
-import axios from 'axios';
+import { apiPost } from '../../functions/api';
 import Nav from '../../components/Nav';
 import { getAvatarName } from '../../functions/getAvatarName';
 
@@ -110,20 +110,7 @@ export default function Quiz({quizcontent, loggedin, serveruser, quizid, usernam
                             pass - demouser
                         </p>
                         <div className='max-w-xl m-auto text-center text-lg'>
-                            <Auth
-                                supabaseClient={supabase}
-                                appearance={{
-                                theme: ThemeSupa,
-                                variables: {
-                                    default: {
-                                    colors: {
-                                        brand: 'red',
-                                        brandAccent: 'darkred',
-                                    },
-                                    },
-                                },
-                                }}
-                            />
+                            <AuthPanel supabaseClient={supabase} />
                         </div>
                     </>
                 ) : (
@@ -165,5 +152,5 @@ async function SaveContent(quizid: any, summary: any, title: any){
     for (let item in items){
         itemstr+= items[item] + "$%$"
     }
-    const response = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveQuiz", {}, {params: {quizid: quizid, summary: summary, title: title}});
+    const response = await apiPost("api/SaveQuiz", {quizid: quizid, summary: summary, title: title});
 }

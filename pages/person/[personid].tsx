@@ -10,7 +10,7 @@ import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from "../../functions/getAvatarName";
 import { useSession } from '@supabase/auth-helpers-react';
-import axios from 'axios';
+import { apiPost } from '../../functions/api';
 import { toast, ToastContainer } from 'react-toastify';
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
@@ -200,7 +200,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
     const AddWatchlistToast = () => toast.success('Added to watchlist', {position: "bottom-right",autoClose: 2000,hideProgressBar: false,closeOnClick: true,pauseOnHover: true,draggable: true,progress: undefined,theme: "dark",});
     async function AddWatchlist(userid: string, itemid: any, itemname: any, image: any, type: any) { 
         AddWatchlistToast();
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/AddWatchlist", {}, {params: {itemid: itemid, itemname: itemname, type: type, image: image}});
+        const getResult = await apiPost("api/AddWatchlist", {itemid: itemid, itemname: itemname, type: type, image: image});
         router.push({
             pathname: router.pathname,
             query: { ...router.query },
@@ -209,7 +209,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
     const RemoveWatchlistToast = () => toast.success('Removed from watchlist', {position: "bottom-right",autoClose: 2000,hideProgressBar: false,closeOnClick: true,pauseOnHover: true,draggable: true,progress: undefined,theme: "dark",});
     async function RemoveWatchlist(userid: string, itemid: any, type: any) { 
         RemoveWatchlistToast();
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/RemoveWatchlist", {}, {params: {itemid: itemid, type: type}});
+        const getResult = await apiPost("api/RemoveWatchlist", {itemid: itemid, type: type});
         router.push({
             pathname: router.pathname,
             query: { ...router.query },
@@ -219,7 +219,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
     const AddRatingToast = () => toast.success('Added rating', {position: "bottom-right",autoClose: 2000,hideProgressBar: false,closeOnClick: true,pauseOnHover: true,draggable: true,progress: undefined,theme: "dark",});
     async function AddRating(userid: string, itemid: any, itemname: any, image: any, type: any, comment: any, rating: any) { 
         AddRatingToast();
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/AddRating", {}, {params: {itemid: itemid, itemname: itemname, type: type, image: image, comment: comment, rating: rating}});
+        const getResult = await apiPost("api/AddRating", {itemid: itemid, itemname: itemname, type: type, image: image, comment: comment, rating: rating});
         router.push({
             pathname: router.pathname,
             query: { ...router.query },
@@ -230,7 +230,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
         DeleteRatingToast();
         setInput("");
         setRatingRange(5);
-        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/DeleteRating", {}, {params: {itemid: itemid, type: type}});
+        const getResult = await apiPost("api/DeleteRating", {itemid: itemid, type: type});
         router.push({
             pathname: router.pathname,
             query: { ...router.query },

@@ -2,14 +2,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
-import { Auth, ThemeSupa } from '@supabase/auth-ui-react';
+import AuthPanel from '../components/AuthPanel';
 import { createPagesServerClient, Session, SupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { GetServerSidePropsContext } from 'next';
 import Nav from '../components/Nav';
 import router, { useRouter } from 'next/router';
 import { getAvatarName } from '../functions/getAvatarName';
 import { MediaImage } from '../components/MediaImage';
-import axios from 'axios';
+import { apiPost } from '../functions/api';
 
 const DEFAULT_CALLBACK = "/trending";
 
@@ -95,7 +95,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
 }
 
 async function LogUserNickNames(session: Session) { 
-    const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpsertNickname", {});
+    const getResult = await apiPost("api/UpsertNickname", {});
 }
 
 export default function Login({loggedin, movie_item, username, avatar, callback}:any) {
@@ -116,21 +116,7 @@ export default function Login({loggedin, movie_item, username, avatar, callback}
                     {!session ? (
                         <>
                             <h1 className='font-semibold text-2xl p-2 text-black'>Login to FilmFront</h1>
-                            <Auth
-                                supabaseClient={supabase}
-                                appearance={{
-                                theme: ThemeSupa,
-                                variables: {
-                                    default: {
-                                        colors: {
-                                            brand: 'blue',
-                                            brandAccent: 'lightblue',
-                                            messageText: "black"
-                                        },
-                                    },
-                                },
-                                }}
-                            />
+                            <AuthPanel supabaseClient={supabase} brand="blue" brandAccent="lightblue" messageText="black" />
                             <button onClick={async ()=> await supabase.auth.signInWithPassword({email: 'matthewtlharvey@gmail.com',password: 'demouser'})}
                                 className="inline-block rounded-lg bg-zinc-700 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-md hover:bg-zinc-900 hover:text-white hover:scale-110 ease-in-out transition">
                                 Demo User

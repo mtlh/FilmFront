@@ -8,7 +8,7 @@ import { useRouter } from 'next/router';
 import { createPagesServerClient, Session } from '@supabase/auth-helpers-nextjs'
 import { useEffect, useState } from 'react';
 import { Reorder } from 'framer-motion';
-import axios from 'axios';
+import { apiGet, apiPost } from '../../functions/api';
 import { Item } from '../../components/List_item';
 import { ToastContainer, toast } from 'react-toastify';
 import Nav from '../../components/Nav';
@@ -127,8 +127,8 @@ export default function Lists({listcontent, loggedin, serveruser, movie, mediaty
 
     useEffect(() => {
         const fetchData = async () => {
-            const getResult = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/getSearchResult", {params: {searchterm: query, type: mediatype}});
-            setData(getResult.data.result);
+            const result = await apiGet<{ result: any }>("api/getSearchResult", {searchterm: query, type: mediatype});
+            if (result?.result) setData(result.result);
         }
         if (query != "") {
             fetchData();
@@ -303,5 +303,5 @@ async function SaveContent(items: any[], title: string, summary: string, listid:
         itemstr+= items[count][0] + "$%$";
         itemimgstr+= items[count][1] + "$%$";
     }
-    const response = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveList", {}, {params: {listid: listid, title: title, summary: summary, items: itemstr, item_imgs: itemimgstr}});
+    const response = await apiPost("api/SaveList", {listid: listid, title: title, summary: summary, items: itemstr, item_imgs: itemimgstr});
 }

@@ -2,22 +2,11 @@ import '../styles/globals.css';
 import 'react-toastify/dist/ReactToastify.css';
 import type { AppProps } from 'next/app';
 
-import { QueryClient, QueryClientProvider} from '@tanstack/react-query';
 import Head from 'next/head';
 import { createPagesBrowserClient } from '@supabase/auth-helpers-nextjs';
 import { SessionContextProvider, Session } from '@supabase/auth-helpers-react';
 import { useState } from 'react';
 
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      // Catalogue data changes slowly; avoid re-fetching on every mount.
-      staleTime: 60_000,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
 
 export default function App({Component, pageProps }: AppProps<{ initialSession: Session}>) {
   const [supabaseClient] = useState(() => createPagesBrowserClient())
@@ -42,11 +31,9 @@ export default function App({Component, pageProps }: AppProps<{ initialSession: 
         supabaseClient={supabaseClient}
         initialSession={pageProps.initialSession}
       >
-        <QueryClientProvider client={queryClient}>
-          <div className='bg-black w-full text-white min-h-screen'>
-            <Component {...pageProps} />
-          </div>
-        </QueryClientProvider>
+        <div className='bg-black w-full text-white min-h-screen'>
+          <Component {...pageProps} />
+        </div>
       </SessionContextProvider>
     </>
   )
