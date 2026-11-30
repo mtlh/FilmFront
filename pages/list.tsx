@@ -50,7 +50,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
 }
 
 async function CreateList(userid: string, router: any) { 
-    const getResult = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/CreateList", {params: {userid: userid}});
+    const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/CreateList", {});
     router.push({
         pathname: '/list/[listid]',
         query: { listid: getResult.data.listid },

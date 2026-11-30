@@ -1,26 +1,37 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs";
+import { randomInt } from "node:crypto";
 import { NextApiRequest, NextApiResponse } from "next";
+import { requireMutation } from "../../functions/apiAuth";
 
-export default async function CreateList(req: NextApiRequest, res: NextApiResponse<any>) {
-    const userid = req.query.userid;
+export default async function CreateQuiz(req: NextApiRequest, res: NextApiResponse<any>) {
+    const auth = await requireMutation(req, res);
+    if (!auth) return;
+
     const quizid = makeid(12);
     const datecreated = new Date().toLocaleTimeString("en-GB") + " " + new Date().toLocaleDateString();
-    const supabase = createPagesBrowserClient();
-    await supabase
-        .from('quizcontent')
-        .insert({ userid: userid, quizid: quizid, quizcontent: 
-            {quizname: "myQuiz", created: datecreated, quizid: quizid, summary: "This is a template summary, please click view list below to edit this..."}
-        })
-    res.status(200).json({quizid: quizid});
+    const { error } = await auth.supabase.from("quizcontent").insert({
+        userid: auth.userId,
+        quizid: quizid,
+        quizcontent: {
+            quizname: "myQuiz",
+            created: datecreated,
+            quizid: quizid,
+            summary: "This is a template summary, please click view list below to edit this...",
+        },
+    });
+
+    if (error) {
+        console.error("CreateQuiz failed", error.message);
+        res.status(500).json({ message: "Failed to create quiz" });
+        return;
+    }
+
+    res.status(200).json({ quizid: quizid });
 }
 
 function makeid(length: number) {
-    var result = '';
-    var characters = '0123456789';
-    var charactersLength = characters.length;
-    for ( var i = 0; i < length; i++ ) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    let result = "";
+    for (let i = 0; i < length; i++) {
+        result += randomInt(0, 10).toString();
     }
     return result;
 }

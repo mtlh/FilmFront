@@ -68,7 +68,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
 }
 
 async function LogUserNickNames(session: Session) { 
-    const getResult = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpsertNickname", {params: {userid: session.user.id}});
+    const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpsertNickname", {});
 }
 
 export default function Login({loggedin, movie_item, username, avatar, callback}:any) {
