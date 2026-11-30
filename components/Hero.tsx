@@ -90,8 +90,8 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                     <MediaImage src={main.backdrop_path ? backdrop_img : null} alt="" fill priority sizes="100vw" className="object-cover object-center" />
                     <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
                 <div className="relative grid grid-cols-6 mx-auto max-w-6xl pt-2 pb-32 md:pt-10 sm:pb-40 items-stretch">
-                        <MediaImage src={poster_img} alt={name?.toString()} width={500} height={750} className="w-100 h-auto invisible md:visible md:rounded-l-3xl md:col-span-2" />
-                        <div className="bg-white bg-opacity-75 shadow-md rounded-3xl md:rounded-r-3xl md:rounded-none col-span-6 md:col-span-4 pl-6 p-4">
+                        <MediaImage src={poster_img} alt={name?.toString()} width={500} height={750} className="w-auto h-auto invisible md:visible md:rounded-l-3xl md:col-span-2" />
+                        <div className="bg-white/75 shadow-md rounded-3xl md:rounded-r-3xl md:rounded-none col-span-6 md:col-span-4 pl-6 p-4">
                             <div className="flex py-4">
                                 <div className="relative overflow-hidden rounded-full py-1.5 px-4 text-lg leading-6 ring-1 ring-gray-900/50 hover:ring-gray-900/5">
                                     <span className="text-gray-600">
@@ -100,7 +100,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                 </div>
                             </div>
                             <div className="">
-                                <h1 className="text-4xl text-black font-bold tracking-tight sm:text-6xl drop-shadow-sm">
+                                <h1 className="text-4xl text-black font-bold tracking-tight sm:text-6xl drop-shadow-xs">
                                     {name}
                                 </h1>
                                 <div className='flex gap-1 mt-6'>
@@ -153,7 +153,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                                                     <input type="range" min="0" max="10" aria-label="Rating out of 10" className="range range-primary p-4 ring-1 ring-slate-700 mb-4 " step="0.1" value={ratingRange} onChange={(e) => RatingChange(e.target.value)} />
                                                     <p className='pb-4 font-normal text-md text-black'>Your comment:</p>
                                                     <div className="mb-3 text-left m-auto w-full">
-                                                        <div className="input-group items-stretch w-full mb-6">
+                                                        <div className="items-stretch w-full mb-6">
                                                             <textarea value={currentinput} onChange={(e) => InputChange(e.target.value)}
                                                                 className="textarea textarea-bordered textarea-md w-full text-black" 
                                                                 placeholder="Rating Comment" aria-label="Text" aria-describedby="button-addon2"

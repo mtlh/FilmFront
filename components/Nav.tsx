@@ -36,7 +36,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                     <label tabIndex={0} className="btn btn-ghost lg:hidden" aria-label="Open menu">
                         <svg xmlns="http://www.w3.org/2000/svg" color="white" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
                     </label>
-                    <ul tabIndex={0} className="menu menu-compact dropdown-content px-1 py-4 shadow rounded-box w-52 bg-zinc-900">
+                    <ul tabIndex={0} className="menu menu-sm dropdown-content px-1 py-4 shadow rounded-box w-52 bg-zinc-900">
                         {NAV_LINKS.map((link) => (
                             <li key={link.href} className="cursor-pointer sm:ml-1 lg:ml-4 m-auto text-left text-white">
                                 <Link href={link.href} className="m-auto text-left btn btn-ghost text-white hover:bg-zinc-700 text-lg font-normal no-underline normal-case">{link.label}</Link>
@@ -73,7 +73,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                                     <svg color="white" fill="#FFFFFF" height="12px" width="12px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 330 330" xmlSpace="preserve" aria-hidden="true"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <path id="XMLID_225_" d="M325.607,79.393c-5.857-5.857-15.355-5.858-21.213,0.001l-139.39,139.393L25.607,79.393 c-5.857-5.857-15.355-5.858-21.213,0.001c-5.858,5.858-5.858,15.355,0,21.213l150.004,150c2.813,2.813,6.628,4.393,10.606,4.393 s7.794-1.581,10.606-4.394l149.996-150C331.465,94.749,331.465,85.251,325.607,79.393z"></path> </g></svg>
                                 </span>
                             </Link>
-                            <ul tabIndex={0} className="menu menu-compact dropdown-content px-1 py-4 shadow rounded-box w-52 bg-zinc-900">
+                            <ul tabIndex={0} className="menu menu-sm dropdown-content px-1 py-4 shadow rounded-box w-52 bg-zinc-900">
                                 {USER_LINKS.map((link) => (
                                     <li key={link.href} className="cursor-pointer sm:ml-1 lg:ml-4 m-auto text-left text-white">
                                         <Link href={link.href} className="m-auto text-left btn btn-ghost text-white hover:bg-zinc-700 text-lg font-normal no-underline normal-case">{link.label}</Link>
