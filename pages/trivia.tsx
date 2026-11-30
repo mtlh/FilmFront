@@ -8,7 +8,9 @@ import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse
 import { ParsedUrlQuery } from 'querystring';
 import { useState } from 'react';
 import Nav from '../components/Nav';
+import { MediaImage } from '../components/MediaImage';
 import { getAvatarName } from '../functions/getAvatarName';
+import { refreshTop500 } from '../functions/refreshTop500';
 import axios from 'axios';
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData> | { req: NextApiRequest; res: NextApiResponse<any>; }) => {
@@ -18,15 +20,6 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
     const {
         data: { session },
     } = await supabase.auth.getSession()
-
-    const updateTop500 = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/Top500");
-    const currentTop500 = await supabase.from("top500").select().eq("id", 1);
-    // @ts-ignore
-    let movie = currentTop500.data[0].movie; let tv = currentTop500.data[0].tv;
-
-    let movie_count = 0; let tv_count = 0;
-    for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
-    movie_count = movie_count-1; tv_count = tv_count-1;
 
     let UserData = await getAvatarName(session);
     // @ts-ignore
@@ -42,6 +35,42 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
             }
         }
     }
+
+    // Only authenticated traffic can trigger the monthly refresh.
+    await refreshTop500();
+    const currentTop500 = await supabase.from("top500").select().eq("id", 1).maybeSingle();
+    if (currentTop500.error) {
+        console.error("trivia top500 lookup failed", currentTop500.error.message);
+    }
+
+    const top500 = currentTop500.data;
+    if (!top500) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/",
+            }
+        }
+    }
+
+    // @ts-ignore
+    let movie = top500.movie; let tv = top500.tv;
+
+    // A refresh holds a placeholder row with empty lists while it fetches;
+    // redirect instead of rendering an incomplete cache. The quiz needs at
+    // least two entries per list to pick distinct options.
+    if (!Array.isArray(movie) || !Array.isArray(tv) || movie.length < 2 || tv.length < 2) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/",
+            }
+        }
+    }
+
+    let movie_count = 0; let tv_count = 0;
+    for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
+    movie_count = movie_count-1; tv_count = tv_count-1;
 
     return {
         props: {
@@ -112,7 +141,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
             setBorder(other_movieid);
         }
         setClicked(true);
-        const getResult = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpdateTrivia", {params: {userid: session?.user.id, answer: JSON.stringify({"arr": arr, "movieid": movieid, "correct": bool})}});
+        const getResult = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/UpdateTrivia", {}, {params: {answer: JSON.stringify({"arr": arr, "movieid": movieid, "correct": bool})}});
     }
     
     // @ts-ignore
@@ -122,7 +151,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                 <>
                     <div key={m[3]} className="group cursor-pointer relative inline-block text-center ring-4 ring-green-400 rounded-xl">
                         <button onClick={() => GetAnswer(triviaArr_range_mov, m[3])}>
-                            <img id={m[3].toString()} src={m[2].toString()} alt={m[0].toString()} className="rounded-3xl w-80 p-2 h-full" />
+                            <MediaImage src={m[2].toString()} alt={m[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                             <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                                 <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                     {m[0]}
@@ -143,7 +172,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                         <>
                             <div key={m[3]} className="group cursor-pointer relative inline-block text-center ring-4 ring-red-600 rounded-xl">
                                 <button onClick={() => GetAnswer(triviaArr_range_mov, m[3])}>
-                                    <img id={m[3].toString()} src={m[2].toString()} alt={m[0].toString()} className="rounded-3xl w-80 p-2 h-full" />
+                                    <MediaImage src={m[2].toString()} alt={m[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                     <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                                         <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                             {m[0]}
@@ -161,7 +190,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                         :
                         <div key={m[3]} className="group cursor-pointer relative inline-block text-center">
                             <button onClick={() => GetAnswer(triviaArr_range_mov, m[3])}>
-                                <img id={m[3].toString()} src={m[2].toString()} alt={m[0].toString()} className="rounded-3xl w-80 p-2 h-full" />
+                                <MediaImage src={m[2].toString()} alt={m[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                 <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                                     <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                         {m[0]}
@@ -181,7 +210,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                 <>
                     <div key={t[3]} className="group cursor-pointer relative inline-block text-center ring-4 ring-green-400 rounded-xl">
                         <button onClick={() => GetAnswer(triviaArr_range_tv, t[3])}>
-                            <img id={t[3].toString()} src={t[2].toString()} alt={t[0].toString()} className="rounded-3xl w-80 p-2 h-full" />
+                            <MediaImage src={t[2].toString()} alt={t[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                             <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                                 <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                     {t[0]}
@@ -202,7 +231,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                         <>
                             <div key={t[3]} className="group cursor-pointer relative inline-block text-center ring-4 ring-red-600 rounded-xl">
                                 <button onClick={() => GetAnswer(triviaArr_range_tv, t[3])}>
-                                    <img id={t[3].toString()} src={t[2].toString()} alt={t[0].toString()} className="rounded-3xl w-80 p-2 h-full" />
+                                    <MediaImage src={t[2].toString()} alt={t[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                     <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                                         <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                             {t[0]}
@@ -220,7 +249,7 @@ export default function Trivia(this: any, {loggedin, username, avatar, movie, tv
                         :
                         <div key={t[3]} className="group cursor-pointer relative inline-block text-center">
                             <button onClick={() => GetAnswer(triviaArr_range_tv, t[3])}>
-                                <img id={t[3].toString()} src={t[2].toString()} alt={t[0].toString()} className="rounded-3xl w-80 p-2 h-full" />
+                                <MediaImage src={t[2].toString()} alt={t[0].toString()} width={320} height={480} className="rounded-3xl w-80 p-2 h-full" />
                                 <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                                     <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                                         {t[0]}

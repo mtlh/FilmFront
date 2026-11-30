@@ -12,6 +12,7 @@ import axios from 'axios';
 import { Item } from '../../components/List_item';
 import { ToastContainer, toast } from 'react-toastify';
 import Nav from '../../components/Nav';
+import { MediaImage } from '../../components/MediaImage';
 import { getAvatarName } from '../../functions/getAvatarName';
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
@@ -178,7 +179,7 @@ export default function Lists({listcontent, loggedin, serveruser, movie, mediaty
     const display_movies = currentcast.map((movie) =>
         <div key={movie[5]} className="group cursor-pointer relative inline-block text-center">
             <label htmlFor="my-modal" onClick={()=> addToItems(movie)}>
-                <img id={movie[4].toString()} src={movie[2].toString()} alt={movie[0].toString()} className="rounded-3xl w-60 p-2 h-70" />
+                <MediaImage src={movie[2].toString()} alt={movie[0].toString()} width={240} height={360} className="rounded-3xl w-60 p-2 h-70" />
                 <div className="absolute bottom-0 flex-col items-center hidden mb-6 group-hover:flex">
                     <span className="z-10 p-3 text-md leading-none rounded-lg text-white whitespace-no-wrap bg-gradient-to-r from-blue-700 to-red-700 shadow-lg">
                         {movie[0]}
@@ -302,5 +303,5 @@ async function SaveContent(items: any[], title: string, summary: string, listid:
         itemstr+= items[count][0] + "$%$";
         itemimgstr+= items[count][1] + "$%$";
     }
-    const response = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveList", {params: {listid: listid, title: title, summary: summary, items: itemstr, item_imgs: itemimgstr}});
+    const response = await axios.post(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/SaveList", {}, {params: {listid: listid, title: title, summary: summary, items: itemstr, item_imgs: itemimgstr}});
 }

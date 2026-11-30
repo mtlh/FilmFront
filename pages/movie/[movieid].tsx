@@ -13,7 +13,6 @@ import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
 import { Collection } from '../../components/Collection';
 import { Hero } from '../../components/Hero';
-import { useEffect } from 'react';
 import { compareSecondColumn } from '../../functions/SortSecond';
 import { baseimg } from '../../functions/baseimg';
 import { isDateWithin5Days } from '../../functions/checkDate';
@@ -100,14 +99,6 @@ export default function DisplayMovie( { main, credits, recommend, videos, respon
     });
     castarr.sort(compareSecondColumn);
 
-    useEffect(() => {
-        //preloading image
-        castarr.forEach((movie) => {
-          const img = new Image();
-          img.src = movie[2].toString();
-        });
-    }, [castarr]);
-
     const crewarr: (string | number)[][] = [];
     const namesarr: (string)[] = [];
     var counter = 0;
@@ -127,14 +118,6 @@ export default function DisplayMovie( { main, credits, recommend, videos, respon
         counter++;
     });
     crewarr.sort(compareSecondColumn);
-
-    useEffect(() => {
-        //preloading image
-        crewarr.forEach((movie) => {
-          const img = new Image();
-          img.src = movie[2].toString();
-        });
-    }, [crewarr]);
 
     return (
         <>

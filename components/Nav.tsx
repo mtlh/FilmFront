@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useSupabaseClient } from "@supabase/auth-helpers-react";
+import Image from "next/image";
 import router from "next/router";
 
 export default function Nav({isloggedin, username, avatar} : any) {
@@ -39,7 +40,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                     </div>
                     <button onClick={() => router.push("/")}>
                         <div className="flex items-center" aria-label="Home" role="img">
-                            <img className="cursor-pointer w-9 h-9 sm:w-auto" src="/movie.png" alt="logo" />
+                            <Image className="cursor-pointer w-9 h-9 sm:w-auto" src="/movie.png" alt="" width={36} height={36} />
                             <p className="ml-2 lg:ml-4 text-3xl font-bold invisible text-white md:visible"><span className="text-blue-500">Film</span>Front</p>
                         </div>
                     </button>
@@ -95,7 +96,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                                 </ul>
                             </div>
                             <button tabIndex={0} className="pr-1 -mb-1 hover:scale-125" onClick={() => router.push("/profile")}>
-                                <img src={"/avatar" + avatar + ".svg"} alt={"avatar" + avatar} width="50px" height="30px" />
+                                <img src={"/avatar" + avatar + ".svg"} alt={"avatar" + avatar} width="50px" height="30px" decoding="async" />
                             </button>
                         </>
                     }

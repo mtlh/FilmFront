@@ -12,8 +12,8 @@ import router from 'next/router';
 import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
 import { Hero } from '../../components/Hero';
+import { MediaImage } from '../../components/MediaImage';
 import { compareSecondColumn } from '../../functions/SortSecond';
-import { useEffect } from 'react';
 import { isDateWithin5Days } from '../../functions/checkDate';
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
@@ -101,14 +101,6 @@ export default function DisplayTv( { main, credits, recommend, videos, response,
     });
     castarr.sort(compareSecondColumn);
 
-    useEffect(() => {
-        //preloading image
-        castarr.forEach((movie) => {
-          const img = new Image();
-          img.src = movie[2].toString();
-        });
-    }, [castarr]);
-
     const crewarr: (string | number)[][] = [];
     const namesarr: (string)[] = [];
     var counter = 0;
@@ -128,14 +120,6 @@ export default function DisplayTv( { main, credits, recommend, videos, response,
         counter++;
     });
     crewarr.sort(compareSecondColumn);
-
-    useEffect(() => {
-        //preloading image
-        crewarr.forEach((movie) => {
-          const img = new Image();
-          img.src = movie[2].toString();
-        });
-    }, [crewarr]);
     
     return (
         <>
@@ -152,7 +136,7 @@ export default function DisplayTv( { main, credits, recommend, videos, response,
                     {main.belongs_to_collection != null &&
                         <div key={main.belongs_to_collection} className="group cursor-pointer relative inline-block text-center">
                             <button onClick={() => router.push("/collection/" + main.belongs_to_collection.id)}>
-                                <img id={main.belongs_to_collection.id.toString()} src={baseimg + main.belongs_to_collection.poster_path.toString()} alt={main.belongs_to_collection.name.toString()} className="rounded-3xl p-2" />
+                                <MediaImage src={baseimg + main.belongs_to_collection.poster_path.toString()} alt={main.belongs_to_collection.name.toString()} width={500} height={750} className="rounded-3xl p-2" />
                             </button>
                         </div>
                     }
