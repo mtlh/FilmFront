@@ -7,6 +7,7 @@ import { GetServerSidePropsContext } from "next";
 import Link from "next/link";
 import Nav from "../components/Nav";
 import { getAvatarName } from "../functions/getAvatarName";
+import { MediaImage } from "../components/MediaImage";
 import { useState } from "react";
 import router from "next/router";
 
@@ -86,7 +87,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                 {movie_loading.toString() == movie_item1[2].toString() ?
                                     <>
                                         <button onClick={() => {setMovieLoading(movie_item1[2].toString()); router.push("/movie/" + movie_item1[2])}}>
-                                            <img src={movie_item1[1]} className="absolute h-full w-auto rounded-xl grayscale" />
+                                            <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
                                         </button>
                                         <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
                                             <svg aria-hidden="true" className="inline w-14 h-14 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-500" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -99,7 +100,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                     :
                                     <>
                                         <button onClick={() => {setMovieLoading(movie_item1[2].toString()); router.push("/movie/" + movie_item1[2])}}>
-                                            <img src={movie_item1[1]} className="absolute h-full w-auto rounded-xl" />
+                                            <MediaImage src={movie_item1[1]} alt={movie_item1[0].toString()} fill priority sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
                                         </button>
                                     </>
                                 }
@@ -112,8 +113,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                 <div className="grid grid-cols-3 lg:grid-cols-5">
                     <div className="mb-12 lg:mb-0 mx-auto">
                         <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/640px-Disney%2B_logo.svg.png"
-                        className="img-fluid grayscale"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/220px-Disney%2B_logo.svg.png"
+                        className="img-fluid grayscale" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="DisneyPlus - logo"
                         />
@@ -122,7 +123,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                     <div className="mb-12 lg:mb-0 mx-auto">
                         <img
                         src="https://ia.media-imdb.com/images/M/MV5BMTk3ODA4Mjc0NF5BMl5BcG5nXkFtZTgwNDc1MzQ2OTE@._V1_.png"
-                        className="img-fluid grayscale"
+                        className="img-fluid grayscale" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Imdb - logo"
                         />
@@ -131,7 +132,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                     {/* <div className="mb-12 lg:mb-0 mx-auto">
                         <img
                         src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Apple_TV_Plus_Logo.svg/640px-Apple_TV_Plus_Logo.svg.png"
-                        className="img-fluid grayscale"
+                        className="img-fluid grayscale" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Apple TV Plus - logo"
                         />
@@ -139,8 +140,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto">
                         <img
-                        src="https://images.ctfassets.net/4cd45et68cgf/7LrExJ6PAj6MSIPkDyCO86/542b1dfabbf3959908f69be546879952/Netflix-Brand-Logo.png?w=684&h=456"
-                        className="img-fluid grayscale"
+                        src="https://images.ctfassets.net/4cd45et68cgf/7LrExJ6PAj6MSIPkDyCO86/542b1dfabbf3959908f69be546879952/Netflix-Brand-Logo.png?w=200&h=133"
+                        className="img-fluid grayscale" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Netflix - logo"
                         />
@@ -148,8 +149,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto mt-2">
                         <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/640px-Amazon_Prime_Video_logo.svg.png"
-                        className="img-fluid grayscale"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/220px-Amazon_Prime_Video_logo.svg.png"
+                        className="img-fluid grayscale" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="Prime Video - logo"
                         />
@@ -157,8 +158,8 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
 
                     <div className="mb-12 lg:mb-0 mx-auto mt-2">
                         <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/HBO_Max_Logo.svg/640px-HBO_Max_Logo.svg.png"
-                        className="img-fluid grayscale"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/HBO_Max_Logo.svg/220px-HBO_Max_Logo.svg.png"
+                        className="img-fluid grayscale" loading="lazy" decoding="async"
                         style={{maxWidth:"90px"}}
                         alt="HBO Max - logo"
                         />
@@ -244,7 +245,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                             {movie_loading.toString() == movie_item2[2].toString() ?
                                 <>
                                     <button onClick={() => {setMovieLoading(movie_item2[2].toString()); router.push("/movie/" + movie_item2[2])}}>
-                                        <img src={movie_item2[1]} className="absolute h-full w-auto rounded-xl grayscale" />
+                                        <MediaImage src={movie_item2[1]} alt={movie_item2[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl grayscale" />
                                     </button>
                                     <div role="status" className="absolute z-10 m-auto left-[40%] top-[43%]">
                                         <svg aria-hidden="true" className="inline w-14 h-14 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-500" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -257,7 +258,7 @@ export default function Home( { loggedin, username, avatar, movie_item1, movie_i
                                 :
                                 <>
                                     <button onClick={() => {setMovieLoading(movie_item2[2].toString()); router.push("/movie/" + movie_item2[2])}}>
-                                        <img src={movie_item2[1]} className="absolute h-full w-auto rounded-xl" />
+                                        <MediaImage src={movie_item2[1]} alt={movie_item2[0].toString()} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-contain object-left rounded-xl" />
                                     </button>
                                 </>
                             }

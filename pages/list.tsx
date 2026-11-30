@@ -8,6 +8,7 @@ import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse
 import { ParsedUrlQuery } from 'querystring';
 import axios from 'axios';
 import Nav from '../components/Nav';
+import { MediaImage } from '../components/MediaImage';
 import router from 'next/router';
 import { getAvatarName } from '../functions/getAvatarName';
 
@@ -63,7 +64,7 @@ export default function Lists({userlists, loggedin, username, avatar}: any) {
     const display_lists = userlists.map((list: any) =>
         <>
             <li key={list.listid} className="card card-side bg-gray-900 shadow-xl">
-                <figure><img src={list.list_img} alt="List Cover" className='w-full h-full'/></figure>
+                <figure><MediaImage src={list.list_img} alt="List Cover" width={400} height={300} className='w-full h-full object-cover'/></figure>
                 <div className="card-body">
                     <h2 className="text-2xl font-bold">{list.name}</h2>
                     <p>{list.summary}</p>

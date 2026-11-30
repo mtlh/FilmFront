@@ -8,6 +8,7 @@ import { GetServerSidePropsContext } from 'next';
 import Nav from '../components/Nav';
 import router, { useRouter } from 'next/router';
 import { getAvatarName } from '../functions/getAvatarName';
+import { MediaImage } from '../components/MediaImage';
 import axios from 'axios';
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
@@ -18,7 +19,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     }
     
     const movie = await fetch("https://api.themoviedb.org/3/trending/movie/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString() + "&language=en-US&include_adult=false").then((response) => response.json());
-    const baseimg = "url(https://image.tmdb.org/t/p/original"
+    const baseimg = "https://image.tmdb.org/t/p/original"
     const movie_arr: (string | number)[][] = [];
     var counter = 0;
     movie.results.forEach((movie: { title: string; backdrop_path: string}) => {
@@ -26,7 +27,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
         if (movie.backdrop_path == null){
             imgurl = "https://eu.ui-avatars.com/api/?name=" + movie.title;
         } else {
-            imgurl = baseimg + movie.backdrop_path + ")";
+            imgurl = baseimg + movie.backdrop_path;
         }
         movie_arr.push([movie.title, imgurl])
         counter++;
@@ -81,8 +82,10 @@ export default function Login({loggedin, movie_item, username, avatar, callback}
     return (
         <>
             <Nav isloggedin={loggedin} username={username} avatar={avatar} />
-            <div className='grid sm:grid-cols-1 md:grid-cols-1 m-auto text-center relative backdrop-brightness-50 bg-scroll lg:bg-fixed bg-center bg-cover bg-no-repeat min-h-screen' style={{backgroundImage: movie_item[1].toString()}}>
-                <div className='max-w-xl m-auto text-center text-lg bg-white rounded-xl px-20 py-10'>
+            <div className='grid sm:grid-cols-1 md:grid-cols-1 m-auto text-center relative min-h-screen'>
+                <MediaImage src={movie_item[1].toString()} alt="" fill priority sizes="100vw" className="object-cover object-center" />
+                <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
+                <div className='relative max-w-xl m-auto text-center text-lg bg-white rounded-xl px-20 py-10'>
                     {!session ? (
                         <>
                             <h1 className='font-semibold text-2xl p-2 text-black'>Login to FilmFront</h1>
