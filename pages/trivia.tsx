@@ -10,6 +10,7 @@ import { useState } from 'react';
 import Nav from '../components/Nav';
 import { MediaImage } from '../components/MediaImage';
 import { getAvatarName } from '../functions/getAvatarName';
+import { refreshTop500 } from '../functions/refreshTop500';
 import axios from 'axios';
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData> | { req: NextApiRequest; res: NextApiResponse<any>; }) => {
@@ -19,15 +20,6 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
     const {
         data: { session },
     } = await supabase.auth.getSession()
-
-    const updateTop500 = await axios.get(process.env.NEXT_PUBLIC_BASEURL?.toString() + "api/Top500");
-    const currentTop500 = await supabase.from("top500").select().eq("id", 1);
-    // @ts-ignore
-    let movie = currentTop500.data[0].movie; let tv = currentTop500.data[0].tv;
-
-    let movie_count = 0; let tv_count = 0;
-    for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
-    movie_count = movie_count-1; tv_count = tv_count-1;
 
     let UserData = await getAvatarName(session);
     // @ts-ignore
@@ -43,6 +35,42 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
             }
         }
     }
+
+    // Only authenticated traffic can trigger the monthly refresh.
+    await refreshTop500();
+    const currentTop500 = await supabase.from("top500").select().eq("id", 1).maybeSingle();
+    if (currentTop500.error) {
+        console.error("trivia top500 lookup failed", currentTop500.error.message);
+    }
+
+    const top500 = currentTop500.data;
+    if (!top500) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/",
+            }
+        }
+    }
+
+    // @ts-ignore
+    let movie = top500.movie; let tv = top500.tv;
+
+    // A refresh holds a placeholder row with empty lists while it fetches;
+    // redirect instead of rendering an incomplete cache. The quiz needs at
+    // least two entries per list to pick distinct options.
+    if (!Array.isArray(movie) || !Array.isArray(tv) || movie.length < 2 || tv.length < 2) {
+        return {
+            redirect: {
+                permanent: false,
+                destination: "/",
+            }
+        }
+    }
+
+    let movie_count = 0; let tv_count = 0;
+    for (var x in movie) {movie_count++;};for (var y in tv) {tv_count++;};
+    movie_count = movie_count-1; tv_count = tv_count-1;
 
     return {
         props: {
