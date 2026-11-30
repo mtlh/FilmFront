@@ -137,6 +137,7 @@ export default function DisplayTv( { main, credits, recommend, videos, response,
     return (
         <>
             <Nav isloggedin={isloggedin} username={username} avatar={avatar} />
+            <main>
             <Hero main={main} response={response} watchlist_bool={watchlist_bool} rating_bool={rating_bool} type={"tv"} />
             <div className="grid p-2 grid-cols-1 max-w-6xl m-auto pb-40">
                 <div className="" ref={parent}>
@@ -155,6 +156,7 @@ export default function DisplayTv( { main, credits, recommend, videos, response,
                     }
                 </div>
             </div>
+            </main>
             <ToastContainer
                 position="bottom-right"
                 autoClose={2000}

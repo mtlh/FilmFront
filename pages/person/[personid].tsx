@@ -360,7 +360,6 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                         </div>
                     </div>
                 </div>
-            </main>
             <div className="grid sm:grid-cols-1 md:grid-cols-1 max-w-6xl m-auto mt-6 pb-40">
                 <div className="" ref={parent}>
                     <div className="group cursor-pointer relative p-2 grid grid-cols-1 text-left items-stretch mt-6">
@@ -403,6 +402,7 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
                     </div>
                 </div>
             </div>
+            </main>
             <ToastContainer
                 position="bottom-right"
                 autoClose={2000}

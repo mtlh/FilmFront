@@ -264,11 +264,11 @@ export default function DisplayCollection( { main, isloggedin, username, avatar,
                         </div>
                     </div>
                 </div>
-            </main>
             <div className="text-3xl leading-8 font-bold pr-4 mt-6 max-w-6xl m-auto pl-2">Parts of collection: </div>
             <div className="max-w-6xl m-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5">
                 {display_parts}
             </div>
+            </main>
         </>
     )
 }

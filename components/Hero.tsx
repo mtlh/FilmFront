@@ -85,7 +85,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
     }
     return (
         <>
-            <main>
+            <section>
                 <div className="relative px-6 lg:px-8 min-h-screen">
                     <MediaImage src={main.backdrop_path ? backdrop_img : null} alt="" fill priority sizes="100vw" className="object-cover object-center" />
                     <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
@@ -221,7 +221,7 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
                         </div>
                     </div>
                 </div>
-            </main>
+            </section>
         </>
     )
 }

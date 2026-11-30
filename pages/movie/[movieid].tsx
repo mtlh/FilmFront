@@ -137,6 +137,7 @@ export default function DisplayMovie( { main, credits, recommend, videos, respon
     return (
         <>
             <Nav isloggedin={isloggedin} username={username} avatar={avatar} />
+            <main>
             <Hero main={main} response={response} watchlist_bool={watchlist_bool} rating_bool={rating_bool} type={"movie"} />
             <p className="mt-6 text-lg leading-8 text-white flex md:hidden max-w-xl m-auto p-6">
                 {main.overview}
@@ -150,6 +151,7 @@ export default function DisplayMovie( { main, credits, recommend, videos, respon
                     <Collection collection={main.belongs_to_collection}  />
                 </div>
             </div>
+            </main>
             <ToastContainer
                 position="bottom-right"
                 autoClose={2000}
