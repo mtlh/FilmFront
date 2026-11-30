@@ -1,5 +1,5 @@
 # FilmFront
-![Thumbnail Image](https://mtlh.vercel.app/assets/filmfront_thumb.be80b84e_Z2vjuV8.webp)
+![FilmFront homepage](public/filmfront_thumb.jpg)
 
 ## About
 Movie site made using TMDb API that allows users to search new movies, tv shows and actors, create lists and answer trivia questions.
