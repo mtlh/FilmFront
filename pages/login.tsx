@@ -11,12 +11,39 @@ import { getAvatarName } from '../functions/getAvatarName';
 import { MediaImage } from '../components/MediaImage';
 import axios from 'axios';
 
+const DEFAULT_CALLBACK = "/trending";
+
+/**
+ * Only allow same-site absolute paths as post-login redirects. Without this,
+ * /login?callback=https://evil.example would send freshly authenticated users
+ * to an attacker-controlled site (open redirect / phishing).
+ */
+function safeCallback(value: string | string[] | undefined): string {
+    const raw = Array.isArray(value) ? value[0] : value;
+    if (typeof raw !== "string" || raw.length === 0 || raw.length > 2048) {
+        return DEFAULT_CALLBACK;
+    }
+
+    if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) {
+        return DEFAULT_CALLBACK;
+    }
+
+    try {
+        const base = "https://filmfront.invalid";
+        const parsed = new URL(raw, base);
+        if (parsed.origin !== base) {
+            return DEFAULT_CALLBACK;
+        }
+    } catch {
+        return DEFAULT_CALLBACK;
+    }
+
+    return raw;
+}
+
 export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
 
-    let callback = ctx.query.callback;
-    if (callback == undefined) {
-        callback = "/trending";
-    }
+    const callback = safeCallback(ctx.query.callback);
     
     const movie = await fetch("https://api.themoviedb.org/3/trending/movie/week?api_key=" + process.env.NEXT_PUBLIC_APIKEY?.toString() + "&language=en-US&include_adult=false").then((response) => response.json());
     const baseimg = "https://image.tmdb.org/t/p/original"
