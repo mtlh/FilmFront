@@ -1,5 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
-import { requireMutation, stringParam } from "../../functions/apiAuth";
+import { ITEM_TYPES, requireMutation, stringParam } from "../../functions/apiAuth";
 
 export default async function RemoveWatchlist(req: NextApiRequest, res: NextApiResponse<any>) {
     const auth = await requireMutation(req, res);
@@ -8,7 +8,7 @@ export default async function RemoveWatchlist(req: NextApiRequest, res: NextApiR
     const itemid = stringParam(req.query.itemid, 64);
     const type = stringParam(req.query.type, 16);
 
-    if (!itemid || !type) {
+    if (!itemid || !type || !ITEM_TYPES.has(type)) {
         res.status(400).json({ message: "Invalid watchlist payload" });
         return;
     }
