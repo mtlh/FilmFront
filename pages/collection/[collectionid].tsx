@@ -2,8 +2,8 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useAutoAnimate } from '@formkit/auto-animate/react';
-import { createPagesServerClient } from '@supabase/auth-helpers-nextjs';
-import { useSession } from '@supabase/auth-helpers-react';
+import { createSupabaseServerClient } from '../../functions/supabaseClient';
+import { useSession } from '../../components/SupabaseProvider';
 import { GetServerSidePropsContext, NextApiRequest, NextApiResponse, PreviewData } from 'next';
 import { apiPost } from '../../functions/api';
 import router from 'next/router';
@@ -20,7 +20,7 @@ const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData>) {
     const collectionid = ctx.query.collectionid;
-    const supabase = createPagesServerClient(ctx)
+    const supabase = createSupabaseServerClient(ctx)
 
     const [main, { data: { session } }] = await Promise.all([
         tmdb(`collection/${collectionid}`),

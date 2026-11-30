@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAutoAnimate } from '@formkit/auto-animate/react';
-import { createPagesServerClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseServerClient } from '../functions/supabaseClient';
 import { GetServerSidePropsContext } from "next";
 import Nav from "../components/Nav";
 import { MediaImage } from "../components/MediaImage";
@@ -14,7 +14,7 @@ const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
     // Pass data to the page via props
-    const supabase = createPagesServerClient(ctx);
+    const supabase = createSupabaseServerClient(ctx);
 
     // Fire the three catalogue requests and the session lookup together.
     const [movie, tv, people, { data: { session } }] = await Promise.all([

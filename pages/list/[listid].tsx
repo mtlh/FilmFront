@@ -3,9 +3,10 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/rules-of-hooks */
 
-import { useSession } from '@supabase/auth-helpers-react';
+import { useSession } from '../../components/SupabaseProvider';
 import { useRouter } from 'next/router';
-import { createPagesServerClient, Session } from '@supabase/auth-helpers-nextjs'
+import { createSupabaseServerClient } from '../../functions/supabaseClient';
+import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import { Reorder } from 'framer-motion';
 import { apiGet, apiPost } from '../../functions/api';
@@ -20,7 +21,7 @@ const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export const getServerSideProps = async (ctx: any) => {
     // Create authenticated Supabase Client
-    const supabase = createPagesServerClient(ctx);
+    const supabase = createSupabaseServerClient(ctx);
     const type = "multi";
 
     // The list row, session and trending fallback are independent requests.

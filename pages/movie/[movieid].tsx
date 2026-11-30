@@ -15,7 +15,7 @@ const Videos = dynamic(
         loading: () => <div className="h-72 animate-pulse rounded-xl bg-zinc-800" aria-hidden="true" />,
     }
 );
-import { createPagesServerClient } from '@supabase/auth-helpers-nextjs';
+import { createSupabaseServerClient } from '../../functions/supabaseClient';
 import Nav from '../../components/Nav';
 import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
@@ -27,7 +27,7 @@ import { isDateWithin5Days } from '../../functions/checkDate';
 import { tmdb } from '../../functions/tmdb';
 
 export const getServerSideProps = async (ctx: any) => {
-    const supabase = createPagesServerClient(ctx);
+    const supabase = createSupabaseServerClient(ctx);
     const movieid = ctx.query.movieid;
 
     // Session, language table and the cached TMDB payload are independent.

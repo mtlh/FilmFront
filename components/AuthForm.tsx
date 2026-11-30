@@ -1,4 +1,5 @@
-import { Auth, ThemeSupa } from "@supabase/auth-ui-react";
+import { Auth } from '@supabase/auth-ui-react';
+import { ThemeSupa } from '@supabase/auth-ui-shared';
 
 type Props = {
   supabaseClient: any;

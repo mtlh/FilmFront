@@ -1,4 +1,4 @@
-import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs";
+import { createSupabaseAnonClient } from './supabaseClient';
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const BASE_IMG = "https://image.tmdb.org/t/p/w500";
@@ -129,7 +129,7 @@ async function runRefresh(): Promise<boolean> {
         return false;
     }
 
-    const supabase = createPagesBrowserClient();
+    const supabase = createSupabaseAnonClient();
     const month = currentMonth();
 
     const claim = await claimRefresh(supabase, month);

@@ -2,10 +2,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
+import { useSession, useSupabaseClient } from '../../components/SupabaseProvider';
 import AuthPanel from '../../components/AuthPanel';
 import { useRouter } from 'next/router';
-import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
+import { createSupabaseServerClient } from '../../functions/supabaseClient';
 import { useState } from 'react';
 import { apiPost } from '../../functions/api';
 import Nav from '../../components/Nav';
@@ -15,7 +15,7 @@ const baseimg = "https://image.tmdb.org/t/p/w500";
 
 export const getServerSideProps = async (ctx: any) => {
     // Create authenticated Supabase Client
-    const supabase = createPagesServerClient(ctx)
+    const supabase = createSupabaseServerClient(ctx)
     // Check if we have a session
     const {
         data: { session },

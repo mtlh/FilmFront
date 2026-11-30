@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
+import { useSession, useSupabaseClient } from '../components/SupabaseProvider';
 import AuthPanel from '../components/AuthPanel';
-import { createPagesServerClient } from '@supabase/auth-helpers-nextjs'
+import { createSupabaseServerClient } from '../functions/supabaseClient';
 import { GetServerSidePropsContext, PreviewData, NextApiRequest, NextApiResponse } from 'next';
 import { ParsedUrlQuery } from 'querystring';
 import Nav from '../components/Nav';
@@ -15,7 +15,7 @@ import { WatchlistAZ, WatchlistNewest, WatchlistOldest, WatchlistZA } from '../f
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData> | { req: NextApiRequest; res: NextApiResponse<any>; }) => {
     // Create authenticated Supabase Client
-    const supabase = createPagesServerClient(ctx)
+    const supabase = createSupabaseServerClient(ctx)
     // Check if we have a session
     const {
         data: { session },

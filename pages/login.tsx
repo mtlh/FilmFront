@@ -1,9 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react';
+import { useSession, useSupabaseClient } from '../components/SupabaseProvider';
 import AuthPanel from '../components/AuthPanel';
-import { createPagesServerClient, Session, SupabaseClient } from '@supabase/auth-helpers-nextjs'
+import { createSupabaseServerClient } from '../functions/supabaseClient';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { GetServerSidePropsContext } from 'next';
 import Nav from '../components/Nav';
 import router, { useRouter } from 'next/router';
@@ -46,7 +47,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
 
     const callback = safeCallback(ctx.query.callback);
     
-    const supabase = createPagesServerClient(ctx)
+    const supabase = createSupabaseServerClient(ctx)
     const [movie, { data: { session } }] = await Promise.all([
         tmdb("trending/movie/week", { include_adult: false }),
         supabase.auth.getSession(),

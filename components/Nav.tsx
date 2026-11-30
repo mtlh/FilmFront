@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-import { useSupabaseClient } from "@supabase/auth-helpers-react";
+import { useSupabaseClient } from './SupabaseProvider';
 import Image from "next/image";
 import Link from "next/link";
 import router from "next/router";

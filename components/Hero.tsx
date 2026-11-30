@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable @next/next/no-img-element */
-import { useSession } from "@supabase/auth-helpers-react";
+import { useSession } from './SupabaseProvider';
 import router from "next/router";
 import { useState } from "react";
 import { toast } from "react-toastify";
