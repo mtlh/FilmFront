@@ -9,7 +9,15 @@ import { SessionContextProvider, Session } from '@supabase/auth-helpers-react';
 import { useState } from 'react';
 
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Catalogue data changes slowly; avoid re-fetching on every mount.
+      staleTime: 60_000,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 export default function App({Component, pageProps }: AppProps<{ initialSession: Session}>) {
   const [supabaseClient] = useState(() => createPagesBrowserClient())
@@ -17,16 +25,18 @@ export default function App({Component, pageProps }: AppProps<{ initialSession: 
     <>
       <Head>
           <title>FilmFront</title>
-          <meta name="title" content="MyMovies" />
-          <meta name="description" content="Discover new movies/tvshows/people all in one place. Dont forget to rate, watchlist, complete trivia and create lists!" />
+          <meta name="description" content="Discover new movies and TV shows, rate what you've watched, build a watchlist and play trivia. All in one place." />
           <meta name="keywords" content="movies, tvshows, actors, actresses, lists, mymovies, trivia, watchlist, ratings" />
           <meta name="robots" content="index, follow" />
-          <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-          <meta name="language" content="English" />
-          <meta name="revisit-after" content="10 days" />
           <meta name="author" content="Matthew Harvey" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="FilmFront" />
+          <meta property="og:title" content="FilmFront" />
+          <meta property="og:description" content="Discover new movies and TV shows, rate what you've watched, build a watchlist and play trivia." />
+          <meta name="twitter:card" content="summary" />
           <link rel="icon" href="/movie.png" />
+          <link rel="apple-touch-icon" href="/movie.png" />
       </Head>
       <SessionContextProvider
         supabaseClient={supabaseClient}
