@@ -1,6 +1,6 @@
 import { createBrowserClient, createServerClient } from '@supabase/ssr'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { serialize } from 'cookie'
+import { stringifySetCookie } from 'cookie'
 
 type ServerCookieContext = {
     req: { cookies: { [key: string]: string | undefined } }
@@ -37,7 +37,7 @@ export function createSupabaseServerClient(ctx: ServerCookieContext) {
                 ctx.res.setHeader(
                     'Set-Cookie',
                     cookiesToSet.map(({ name, value, options }) =>
-                        serialize(name, value, options)
+                        stringifySetCookie({ name, value, ...options })
                     )
                 )
 
