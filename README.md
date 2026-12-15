@@ -51,7 +51,6 @@ policies, applied from `supabase/migrations/20261215000000_enable_rls_policies.s
   authenticated users can only access rows where `userid = auth.uid()`.
   There are no `anon` policies, so the public anon key cannot read or write
   these tables through PostgREST.
-- `quizcontent`: any authenticated user may read; only the owner may write.
 - `top500`, `store_api`, `itemresponse`: server-side caches with no
   anon/authenticated policies. All access goes through the service-role
   client in server code. Shared lists (`/list/<listid>`) are likewise read
