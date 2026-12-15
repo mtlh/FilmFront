@@ -6,6 +6,7 @@
 import { useSession } from '../../components/SupabaseProvider';
 import { useRouter } from 'next/router';
 import { createSupabaseServerClient } from '../../functions/supabaseClient';
+import { createSupabaseServiceRoleClient } from '../../functions/supabaseServiceClient';
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import { Reorder } from 'framer-motion';
@@ -24,10 +25,16 @@ export const getServerSideProps = async (ctx: any) => {
     const supabase = createSupabaseServerClient(ctx);
     const type = "multi";
 
+    // Lists are shareable by URL, including to logged-out visitors, but
+    // listcontent is owner-only under RLS for PostgREST access. Read the
+    // shared row server-side with the service role; editing is still gated
+    // owner-only by the SaveList API route and its RLS update policy.
+    const serviceClient = createSupabaseServiceRoleClient();
+
     // The list row, session and trending fallback are independent requests.
     const [{ data: { session } }, { data }, movie] = await Promise.all([
         supabase.auth.getSession(),
-        supabase
+        serviceClient
             .from('listcontent')
             .select('userid, created, name, summary, item_imgs, item_names')
             .eq('listid', ctx.query.listid),
