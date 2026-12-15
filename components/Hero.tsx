@@ -9,7 +9,7 @@ import { baseimg } from "../functions/baseimg";
 import { MediaImage } from "./MediaImage";
 
 export function Hero ({ main, response, watchlist_bool, rating_bool, type } : any) {
-    const backdrop_img = "https://image.tmdb.org/t/p/original" + main.backdrop_path;
+    const backdrop_img = "https://image.tmdb.org/t/p/w1280" + main.backdrop_path;
     const poster_img = baseimg + main.poster_path;
     const imdblink = "https://www.imdb.com/title/" + main.imdb_id;
     const revtotal = "£" + new Intl.NumberFormat('en-GB').format(main.revenue);

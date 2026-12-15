@@ -55,7 +55,7 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext<ParsedUr
 }
 
 export default function DisplayCollection( { main, isloggedin, username, avatar, watchlist_bool, rating_bool } : any) {
-    const backdrop_img = "https://image.tmdb.org/t/p/original" + main.backdrop_path;
+    const backdrop_img = "https://image.tmdb.org/t/p/w1280" + main.backdrop_path;
     const poster_img = baseimg + main.poster_path;
     const [parent] = useAutoAnimate<HTMLDivElement>();
 
