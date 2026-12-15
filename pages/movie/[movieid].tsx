@@ -16,6 +16,7 @@ const Videos = dynamic(
     }
 );
 import { createSupabaseServerClient } from '../../functions/supabaseClient';
+import { createSupabaseServiceRoleClient } from '../../functions/supabaseServiceClient';
 import Nav from '../../components/Nav';
 import { getAvatarName } from '../../functions/getAvatarName';
 import { ToastContainer } from 'react-toastify';
@@ -28,13 +29,16 @@ import { tmdb } from '../../functions/tmdb';
 
 export const getServerSideProps = async (ctx: any) => {
     const supabase = createSupabaseServerClient(ctx);
+    // store_api/itemresponse are server-side caches with no anon/authenticated
+    // RLS policies; access them with the service role, not the visitor session.
+    const cacheClient = createSupabaseServiceRoleClient();
     const movieid = ctx.query.movieid;
 
     // Session, language table and the cached TMDB payload are independent.
     const [{ data: { session } }, langquery, itemresponse] = await Promise.all([
         supabase.auth.getSession(),
-        supabase.from('store_api').select().eq("created_at", new Date().toDateString()),
-        supabase.from('itemresponse').select().eq("id", movieid).eq("type", "movie"),
+        cacheClient.from('store_api').select().eq("created_at", new Date().toDateString()),
+        cacheClient.from('itemresponse').select().eq("id", movieid).eq("type", "movie"),
     ]);
 
     const [UserData, is_watchlist, is_rating] = await Promise.all([
@@ -59,7 +63,7 @@ export const getServerSideProps = async (ctx: any) => {
     try {already_exists = langquery.data[0].created_at == new Date().toDateString(); response = langquery.data[0];} catch {already_exists = false;}
     if (already_exists == false) {
         response = await tmdb("configuration/languages", { language: "en-US" }, 86400);
-        await supabase.from('store_api').upsert({ id: 1, created_at: new Date().toDateString(), content: response}).eq("id", 1)
+        await cacheClient.from('store_api').upsert({ id: 1, created_at: new Date().toDateString(), content: response}).eq("id", 1)
     }
 
     let main: any = null;
@@ -82,7 +86,7 @@ export const getServerSideProps = async (ctx: any) => {
             tmdb(`movie/${movieid}/recommendations`),
             tmdb(`movie/${movieid}/videos`),
         ]);
-        await supabase.from('itemresponse').upsert({ id: movieid, type: "movie", main: main, credits: credits, recommend: recommend, videos: videos, lastupdate: new Date()})
+        await cacheClient.from('itemresponse').upsert({ id: movieid, type: "movie", main: main, credits: credits, recommend: recommend, videos: videos, lastupdate: new Date()})
     }
 
     let watchlist_bool = false;

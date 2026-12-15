@@ -1,4 +1,4 @@
-import { createSupabaseAnonClient } from './supabaseClient';
+import { createSupabaseServiceRoleClient } from './supabaseServiceClient';
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const BASE_IMG = "https://image.tmdb.org/t/p/w500";
@@ -129,7 +129,9 @@ async function runRefresh(): Promise<boolean> {
         return false;
     }
 
-    const supabase = createSupabaseAnonClient();
+    // top500 has no anon/authenticated policies under RLS; the monthly
+    // claim, publish and rollback writes must use the service role.
+    const supabase = createSupabaseServiceRoleClient();
     const month = currentMonth();
 
     const claim = await claimRefresh(supabase, month);

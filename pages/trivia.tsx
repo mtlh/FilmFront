@@ -11,6 +11,7 @@ import Nav from '../components/Nav';
 import { MediaImage } from '../components/MediaImage';
 import { getAvatarName } from '../functions/getAvatarName';
 import { refreshTop500 } from '../functions/refreshTop500';
+import { createSupabaseServiceRoleClient } from '../functions/supabaseServiceClient';
 import { apiPost } from '../functions/api';
 
 export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUrlQuery, PreviewData> | { req: NextApiRequest; res: NextApiResponse<any>; }) => {
@@ -32,7 +33,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext<ParsedUr
 
     // Only authenticated traffic can trigger the monthly refresh.
     await refreshTop500();
-    const currentTop500 = await supabase.from("top500").select().eq("id", 1).maybeSingle();
+    const currentTop500 = await createSupabaseServiceRoleClient().from("top500").select().eq("id", 1).maybeSingle();
     if (currentTop500.error) {
         console.error("trivia top500 lookup failed", currentTop500.error.message);
     }
