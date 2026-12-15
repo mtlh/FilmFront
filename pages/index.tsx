@@ -20,7 +20,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
         supabase.auth.getSession(),
     ]);
 
-    const baseimg = "https://image.tmdb.org/t/p/original"
+    const baseimg = "https://image.tmdb.org/t/p/w1280"
     const movie_arr: (string | number)[][] = [];
     movie.results.forEach((movie: { title: string; backdrop_path: string, id: number}) => {
         var imgurl = "";

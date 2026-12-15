@@ -17,8 +17,12 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    // TMDB already serves resized artwork (w500 posters, w1280 backdrops),
+    // so the optimisation proxy adds no value here — and when its quota on
+    // the deployment platform is exhausted it answers every image with
+    // HTTP 402, leaving posters and backdrops broken site-wide. Serve the
+    // files straight from TMDB's CDN instead, with no proxy in between.
+    unoptimized: true,
     // TMDB artwork is the hot path; the letter-avatar fallback is allow-listed
     // too. Brand logos used on the home page are served from /public/logos so
     // they do not depend on third-party hotlinking.
@@ -26,10 +30,6 @@ const nextConfig = {
       { protocol: "https", hostname: "image.tmdb.org", pathname: "/t/p/**" },
       { protocol: "https", hostname: "eu.ui-avatars.com", pathname: "/api/**" },
     ],
-    // Movie posters fall back to ui-avatars' SVG output when TMDB has no art.
-    // The optimiser sandboxes SVG responses, so serving them is safe.
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   experimental: {
     optimizePackageImports: [

@@ -14,8 +14,12 @@ type Props =
   | (BaseProps & { fill: true; width?: never; height?: never })
   | (BaseProps & { fill?: false; width: number; height: number });
 
-// Hosts configured in next.config.js. Anything else (local /public assets,
-// letter-avatar SVGs, Supabase storage) is served untouched.
+// TMDB artwork is served unoptimised (see `images.unoptimized` in
+// next.config.js): TMDB hands us an already-resized file, so routing it
+// through the optimisation proxy only adds a failure mode — the proxy
+// returns HTTP 402 once its platform quota is exhausted. Anything else
+// (local /public assets, letter-avatar SVGs, Supabase storage) is likewise
+// served untouched.
 const OPTIMIZABLE_HOSTS = new Set([
   "image.tmdb.org",
 ]);
@@ -40,9 +44,10 @@ function isOptimizable(src: string) {
 /**
  * Thin wrapper around next/image for the app's remote artwork.
  *
- * TMDB already hands us a resized file (w500), so the optimiser only has to
- * transcode to AVIF/WebP and emit the right srcset. Fallback images are left
- * as plain <img> so arbitrary hosts keep working without a config change.
+ * Images render unoptimised: TMDB already hands us a resized file (w500
+ * posters, w1280 backdrops), and the optimisation proxy's HTTP 402s broke
+ * every poster on the home page. Fallback images are left as plain <img>
+ * so arbitrary hosts keep working without a config change.
  */
 export function MediaImage(props: Props) {
   const { src, alt, className, sizes, priority, quality = 70 } = props;
@@ -82,6 +87,7 @@ export function MediaImage(props: Props) {
         src={src}
         alt={alt}
         fill
+        unoptimized
         sizes={sizes}
         priority={priority}
         quality={quality}
@@ -96,6 +102,7 @@ export function MediaImage(props: Props) {
       alt={alt}
       width={props.width}
       height={props.height}
+      unoptimized
       sizes={sizes}
       priority={priority}
       quality={quality}
