@@ -16,10 +16,6 @@
 --       service-role client, so logged-out sharing still works through the
 --       website without exposing the table (or its userid column) to anon
 --       API enumeration.
---   * quizcontent
---       Any authenticated user may read a quiz (the trivia quiz page already
---       requires login), but only the owner may insert/update/delete.
---       No anon access.
 --   * top500, store_api, itemresponse
 --       Server-side caches only. No anon/authenticated policies: all reads
 --       and writes go through the service-role client in server code
@@ -29,6 +25,11 @@
 --
 -- `userid` is compared as text so the policies work whether the column is
 -- uuid or text. Policies are dropped/recreated so the migration is idempotent.
+--
+-- Note: this database has no quizcontent table (the quiz code paths that
+-- reference one were never backed by a created table), so there is nothing
+-- to secure for it. If it is ever created, enable RLS and add owner-only
+-- policies before use.
 
 -- ---------------------------------------------------------------------------
 -- user_nicknames (owner-only)
@@ -172,35 +173,6 @@ create policy listcontent_owner_update on public.listcontent
 
 drop policy if exists listcontent_owner_delete on public.listcontent;
 create policy listcontent_owner_delete on public.listcontent
-    for delete to authenticated
-    using ((select auth.uid())::text = userid::text);
-
--- ---------------------------------------------------------------------------
--- quizcontent (authenticated read, owner-only writes, no anon access)
--- ---------------------------------------------------------------------------
-alter table public.quizcontent enable row level security;
-revoke all on public.quizcontent from anon, authenticated;
-grant select, insert, update, delete on public.quizcontent to authenticated;
-grant all on public.quizcontent to service_role;
-
-drop policy if exists quizcontent_authenticated_select on public.quizcontent;
-create policy quizcontent_authenticated_select on public.quizcontent
-    for select to authenticated
-    using ((select auth.uid()) is not null);
-
-drop policy if exists quizcontent_owner_insert on public.quizcontent;
-create policy quizcontent_owner_insert on public.quizcontent
-    for insert to authenticated
-    with check ((select auth.uid())::text = userid::text);
-
-drop policy if exists quizcontent_owner_update on public.quizcontent;
-create policy quizcontent_owner_update on public.quizcontent
-    for update to authenticated
-    using ((select auth.uid())::text = userid::text)
-    with check ((select auth.uid())::text = userid::text);
-
-drop policy if exists quizcontent_owner_delete on public.quizcontent;
-create policy quizcontent_owner_delete on public.quizcontent
     for delete to authenticated
     using ((select auth.uid())::text = userid::text);
 
