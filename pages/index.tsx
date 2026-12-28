@@ -8,6 +8,7 @@ import Link from "next/link";
 import Nav from "../components/Nav";
 import { getAvatarName } from "../functions/getAvatarName";
 import { tmdb } from "../functions/tmdb";
+import { setPublicCacheHeaders } from "../functions/publicCache";
 import { MediaImage } from "../components/MediaImage";
 import { useState } from "react";
 
@@ -43,6 +44,8 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     let username = UserData.username;
     // @ts-ignore
     let avatar = UserData.avatar;
+
+    setPublicCacheHeaders(ctx, session);
 
     if (!session) {
         return {

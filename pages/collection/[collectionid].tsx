@@ -8,13 +8,15 @@ import { GetServerSidePropsContext, NextApiRequest, NextApiResponse, PreviewData
 import { apiPost } from '../../functions/api';
 import router from 'next/router';
 import { ParsedUrlQuery } from 'querystring';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import Link from "next/link";
 import { getAvatarName } from '../../functions/getAvatarName';
 import { tmdb } from '../../functions/tmdb';
+import { setPublicCacheHeaders } from '../../functions/publicCache';
+import { useWatchlistRating } from "../../components/useWatchlistRating";
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
@@ -51,10 +53,12 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext<ParsedUr
      // @ts-ignore
      if (is_rating.data?.length > 0) {rating_bool = is_rating.data[0];};
       
+    setPublicCacheHeaders(ctx, session);
     return { props: { main, isloggedin, username, avatar, watchlist_bool, rating_bool } }
 }
 
-export default function DisplayCollection( { main, isloggedin, username, avatar, watchlist_bool, rating_bool } : any) {
+export default function DisplayCollection( { main, isloggedin, username, avatar, watchlist_bool: initialWatchlist, rating_bool: initialRating } : any) {
+    const { watchlist_bool, rating_bool } = useWatchlistRating(main.id, "collection", initialWatchlist, initialRating);
     const backdrop_img = "https://image.tmdb.org/t/p/w1280" + main.backdrop_path;
     const poster_img = baseimg + main.poster_path;
     const [parent] = useAutoAnimate<HTMLDivElement>();
@@ -164,6 +168,14 @@ export default function DisplayCollection( { main, isloggedin, username, avatar,
     const RatingChange = (value: any) => {
         setRatingRange(value);
     }
+    // Sync the inputs when the client-side fetch resolves a rating that a
+    // CDN-cached anonymous render did not have.
+    useEffect(() => {
+        if (rating_bool && rating_bool !== false) {
+            setInput(rating_bool.comment ?? "");
+            setRatingRange(rating_bool.rating ? 5 : rating_bool.rating);
+        }
+    }, [rating_bool]);
     
     return (
         <>
