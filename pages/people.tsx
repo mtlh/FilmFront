@@ -13,6 +13,7 @@ import { apiGet } from "../functions/api";
 import { MediaImage } from "../components/MediaImage";
 import { getAvatarName } from "../functions/getAvatarName";
 import { tmdb } from "../functions/tmdb";
+import { setPublicCacheHeaders } from "../functions/publicCache";
 
 export async function getServerSideProps(ctx: GetServerSidePropsContext) {
     const supabase = createSupabaseServerClient(ctx)
@@ -33,6 +34,7 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
         isloggedin = true;
     }
     // Pass data to the page via props
+    setPublicCacheHeaders(ctx, session);
     return { props: { mediatype: type, movie: movie, isloggedin, username, avatar} }
 }
 

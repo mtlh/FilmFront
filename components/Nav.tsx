@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
-import { useSupabaseClient } from './SupabaseProvider';
+import { useSession, useSupabaseClient } from './SupabaseProvider';
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import router from "next/router";
@@ -21,6 +22,28 @@ const USER_LINKS = [
 
 export default function Nav({isloggedin, username, avatar} : any) {
     const supabase = useSupabaseClient();
+    const session = useSession();
+    // Public pages may be served from the CDN cache with logged-out server
+    // props; if the client session says otherwise, load this user's
+    // nickname/avatar so the nav still reflects the signed-in state.
+    const [clientUser, setClientUser] = useState<{ username: string; avatar: string } | null>(null);
+    const userid = session?.user?.id;
+    useEffect(() => {
+        if (isloggedin || !userid) return;
+        let active = true;
+        supabase
+            .from('user_nicknames')
+            .select('nickname, avatar')
+            .eq('userid', userid)
+            .maybeSingle()
+            .then(({ data }) => {
+                if (active) setClientUser({ username: data?.nickname ?? '', avatar: data?.avatar ?? '' });
+            });
+        return () => { active = false; };
+    }, [isloggedin, userid, supabase]);
+    const effectiveLoggedin = isloggedin || clientUser !== null;
+    const effectiveUsername = clientUser?.username || username;
+    const effectiveAvatar = clientUser?.avatar || avatar;
     async function SignOut(){
         await supabase.auth.signOut();
         router.replace(router.asPath);
@@ -59,7 +82,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                 </ul>
             </div>
             <div className="navbar-end">
-                {!isloggedin ? (
+                {!effectiveLoggedin ? (
                     <button type="button" onClick={()=> SignIn()}
                         className="inline-block rounded-lg bg-green-600 px-4 py-1.5 text-base font-semibold leading-7 text-black shadow-md hover:bg-green-500 hover:text-white hover:scale-110 ease-in-out transition">
                         Sign In
@@ -68,7 +91,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                     <>
                         <div className="dropdown dropdown-hover dropdown-bottom dropdown-end">
                             <Link href="/profile" className="btn btn-ghost mt-2">
-                                {username}
+                                {effectiveUsername}
                                 <span className="pl-3">
                                     <svg color="white" fill="#FFFFFF" height="12px" width="12px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 330 330" xmlSpace="preserve" aria-hidden="true"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <path id="XMLID_225_" d="M325.607,79.393c-5.857-5.857-15.355-5.858-21.213,0.001l-139.39,139.393L25.607,79.393 c-5.857-5.857-15.355-5.858-21.213,0.001c-5.858,5.858-5.858,15.355,0,21.213l150.004,150c2.813,2.813,6.628,4.393,10.606,4.393 s7.794-1.581,10.606-4.394l149.996-150C331.465,94.749,331.465,85.251,325.607,79.393z"></path> </g></svg>
                                 </span>
@@ -85,7 +108,7 @@ export default function Nav({isloggedin, username, avatar} : any) {
                             </ul>
                         </div>
                         <Link href="/profile" aria-label="Your profile" className="pr-1 -mb-1 hover:scale-125">
-                            <img src={"/avatar" + avatar + ".svg"} alt="" width="50px" height="30px" decoding="async" />
+                            <img src={"/avatar" + effectiveAvatar + ".svg"} alt="" width="50px" height="30px" decoding="async" />
                         </Link>
                     </>
                 }

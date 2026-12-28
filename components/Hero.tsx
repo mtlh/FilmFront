@@ -1,14 +1,16 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable @next/next/no-img-element */
 import { useSession } from './SupabaseProvider';
+import { useWatchlistRating } from './useWatchlistRating';
 import router from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { apiPost } from "../functions/api";
 import { baseimg } from "../functions/baseimg";
 import { MediaImage } from "./MediaImage";
 
-export function Hero ({ main, response, watchlist_bool, rating_bool, type } : any) {
+export function Hero ({ main, response, watchlist_bool: initialWatchlist, rating_bool: initialRating, type } : any) {
+    const { watchlist_bool, rating_bool } = useWatchlistRating(main.id, type, initialWatchlist, initialRating);
     const backdrop_img = "https://image.tmdb.org/t/p/w1280" + main.backdrop_path;
     const poster_img = baseimg + main.poster_path;
     const imdblink = "https://www.imdb.com/title/" + main.imdb_id;
@@ -83,6 +85,14 @@ export function Hero ({ main, response, watchlist_bool, rating_bool, type } : an
     const RatingChange = (value: any) => {
         setRatingRange(value);
     }
+    // Sync the inputs when the client-side fetch resolves a rating that a
+    // CDN-cached anonymous render did not have.
+    useEffect(() => {
+        if (rating_bool && rating_bool !== false) {
+            setInput(rating_bool.comment ?? "");
+            setRatingRange(rating_bool.rating ? 5 : rating_bool.rating);
+        }
+    }, [rating_bool]);
     return (
         <>
             <section>

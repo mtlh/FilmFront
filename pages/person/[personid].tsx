@@ -5,12 +5,14 @@ import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { createSupabaseServerClient } from '../../functions/supabaseClient';
 import { GetServerSidePropsContext } from "next";
 import router from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Nav from "../../components/Nav";
 import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from "../../functions/getAvatarName";
 import { tmdb } from "../../functions/tmdb";
+import { setPublicCacheHeaders } from "../../functions/publicCache";
+import { useWatchlistRating } from "../../components/useWatchlistRating";
 import { useSession } from '../../components/SupabaseProvider';
 import { apiPost } from '../../functions/api';
 import { toast, ToastContainer } from 'react-toastify';
@@ -51,11 +53,13 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
     // @ts-ignore
     if (is_rating.data?.length > 0) {rating_bool = is_rating.data[0];};
 
+    setPublicCacheHeaders(ctx, session);
     // Pass data to the page via props
     return { props: { main, credits, isloggedin, username, avatar, watchlist_bool, rating_bool} }
 }
 
-export default function DisplayPerson( { main, credits, isloggedin, username, avatar, watchlist_bool, rating_bool} : any) {
+export default function DisplayPerson( { main, credits, isloggedin, username, avatar, watchlist_bool: initialWatchlist, rating_bool: initialRating} : any) {
+    const { watchlist_bool, rating_bool } = useWatchlistRating(main.id, "person", initialWatchlist, initialRating);
     const baseimg = "https://image.tmdb.org/t/p/w500";
     const poster_img = baseimg + main.profile_path;
     const imdblink = "https://www.imdb.com/name/" + main.imdb_id;
@@ -247,6 +251,14 @@ export default function DisplayPerson( { main, credits, isloggedin, username, av
     const RatingChange = (value: any) => {
         setRatingRange(value);
     }
+    // Sync the inputs when the client-side fetch resolves a rating that a
+    // CDN-cached anonymous render did not have.
+    useEffect(() => {
+        if (rating_bool && rating_bool !== false) {
+            setInput(rating_bool.comment ?? "");
+            setRatingRange(rating_bool.rating);
+        }
+    }, [rating_bool]);
 
     return (
         <>

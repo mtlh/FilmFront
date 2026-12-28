@@ -26,6 +26,7 @@ import { compareSecondColumn } from '../../functions/SortSecond';
 import { baseimg } from '../../functions/baseimg';
 import { isDateWithin5Days } from '../../functions/checkDate';
 import { tmdb } from '../../functions/tmdb';
+import { setPublicCacheHeaders } from '../../functions/publicCache';
 
 export const getServerSideProps = async (ctx: any) => {
     const supabase = createSupabaseServerClient(ctx);
@@ -99,6 +100,7 @@ export const getServerSideProps = async (ctx: any) => {
     // @ts-ignore
     if (is_rating.data?.length > 0) {rating_bool = is_rating.data[0];};
 
+    setPublicCacheHeaders(ctx, session);
     // Pass data to the page via props
     return { props: { main, credits, recommend, videos, response, isloggedin, username, avatar, watchlist_bool, rating_bool} }
 }

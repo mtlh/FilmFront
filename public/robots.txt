@@ -5,3 +5,9 @@ Disallow: /profile
 Disallow: /watchlist
 Disallow: /rating
 Disallow: /trivia
+Disallow: /login
+Disallow: /movie/
+Disallow: /tv/
+Disallow: /person/
+Disallow: /collection/
+Disallow: /list/
