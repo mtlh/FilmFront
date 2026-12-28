@@ -12,6 +12,7 @@ import { MediaImage } from "../../components/MediaImage";
 import { getAvatarName } from "../../functions/getAvatarName";
 import { tmdb } from "../../functions/tmdb";
 import { setPublicCacheHeaders } from "../../functions/publicCache";
+import { slimPersonProps } from "../../functions/slimTmdb";
 import { useWatchlistRating } from "../../components/useWatchlistRating";
 import { useSession } from '../../components/SupabaseProvider';
 import { apiPost } from '../../functions/api';
@@ -55,7 +56,7 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
 
     setPublicCacheHeaders(ctx, session);
     // Pass data to the page via props
-    return { props: { main, credits, isloggedin, username, avatar, watchlist_bool, rating_bool} }
+    return { props: { ...slimPersonProps(main, credits), isloggedin, username, avatar, watchlist_bool, rating_bool} }
 }
 
 export default function DisplayPerson( { main, credits, isloggedin, username, avatar, watchlist_bool: initialWatchlist, rating_bool: initialRating} : any) {

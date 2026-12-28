@@ -26,6 +26,7 @@ import { compareSecondColumn } from '../../functions/SortSecond';
 import { isDateWithin5Days } from '../../functions/checkDate';
 import { tmdb } from '../../functions/tmdb';
 import { setPublicCacheHeaders } from '../../functions/publicCache';
+import { slimMovieTvProps } from '../../functions/slimTmdb';
 
 const baseimg = "https://image.tmdb.org/t/p/w500";
 
@@ -102,7 +103,7 @@ export const getServerSideProps = async (ctx: any) => {
 
     setPublicCacheHeaders(ctx, session);
     // Pass data to the page via props
-    return { props: { main, credits, recommend, videos, response, isloggedin, username, avatar, watchlist_bool, rating_bool} }
+    return { props: { ...slimMovieTvProps(main, credits, recommend, videos, response), isloggedin, username, avatar, watchlist_bool, rating_bool} }
 }
 
 export default function DisplayTv( { main, credits, recommend, videos, response, isloggedin, username, avatar, watchlist_bool, rating_bool} : any) {
