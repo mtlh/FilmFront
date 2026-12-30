@@ -51,9 +51,13 @@ policies, applied from `supabase/migrations/20261215000000_enable_rls_policies.s
   authenticated users can only access rows where `userid = auth.uid()`.
   There are no `anon` policies, so the public anon key cannot read or write
   these tables through PostgREST.
-- `top500`, `store_api`, `itemresponse`: server-side caches with no
+- `top500`, `store_api`: server-side caches with no
   anon/authenticated policies. All access goes through the service-role
-  client in server code. Shared lists (`/list/<listid>`) are likewise read
+  client in server code. (The former `itemresponse` detail-payload cache
+  table is no longer used by the code — it grew without bound to ~2.8 GB /
+  243k rows and breached the free plan's 500 MB database-size quota — and
+  can be dropped; detail payloads are served by the Next.js data cache
+  and CDN headers instead.) Shared lists (`/list/<listid>`) are likewise read
   server-side with the service role on that page, while edits remain
   owner-only through the API routes.
 
