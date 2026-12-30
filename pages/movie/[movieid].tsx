@@ -24,23 +24,25 @@ import { Collection } from '../../components/Collection';
 import { Hero } from '../../components/Hero';
 import { compareSecondColumn } from '../../functions/SortSecond';
 import { baseimg } from '../../functions/baseimg';
-import { isDateWithin5Days } from '../../functions/checkDate';
 import { tmdb } from '../../functions/tmdb';
 import { setPublicCacheHeaders } from '../../functions/publicCache';
 import { slimMovieTvProps } from '../../functions/slimTmdb';
 
 export const getServerSideProps = async (ctx: any) => {
     const supabase = createSupabaseServerClient(ctx);
-    // store_api/itemresponse are server-side caches with no anon/authenticated
-    // RLS policies; access them with the service role, not the visitor session.
+    // store_api is a server-side cache with no anon/authenticated RLS
+    // policies; access it with the service role, not the visitor session.
+    // (The old itemresponse DB cache was removed: it grew without bound —
+    // one full TMDB payload row per title ever crawled — past the plan's
+    // database-size quota. Detail payloads now rely on the Next.js data
+    // cache in tmdb() plus the CDN cache headers below.)
     const cacheClient = createSupabaseServiceRoleClient();
     const movieid = ctx.query.movieid;
 
-    // Session, language table and the cached TMDB payload are independent.
-    const [{ data: { session } }, langquery, itemresponse] = await Promise.all([
+    // Session and language table are independent.
+    const [{ data: { session } }, langquery] = await Promise.all([
         supabase.auth.getSession(),
         cacheClient.from('store_api').select().eq("created_at", new Date().toDateString()),
-        cacheClient.from('itemresponse').select().eq("id", movieid).eq("type", "movie"),
     ]);
 
     const [UserData, is_watchlist, is_rating] = await Promise.all([
@@ -68,28 +70,15 @@ export const getServerSideProps = async (ctx: any) => {
         await cacheClient.from('store_api').upsert({ id: 1, created_at: new Date().toDateString(), content: response}).eq("id", 1)
     }
 
-    let main: any = null;
-    let videos: any = null;
-    let recommend: any = null;
-    let credits: any = null;
-    const cached = itemresponse.data?.[0];
-    if (itemresponse.data?.toString() != "[]" && cached?.lastupdate && isDateWithin5Days(new Date(cached.lastupdate))) 
-    {
-        main = cached.main;
-        credits = cached.credits; 
-        recommend = cached.recommend;
-        videos = cached.videos;
-    } 
-    else 
-    {
-        [main, credits, recommend, videos] = await Promise.all([
-            tmdb(`movie/${movieid}`),
-            tmdb(`movie/${movieid}/credits`),
-            tmdb(`movie/${movieid}/recommendations`),
-            tmdb(`movie/${movieid}/videos`),
-        ]);
-        await cacheClient.from('itemresponse').upsert({ id: movieid, type: "movie", main: main, credits: credits, recommend: recommend, videos: videos, lastupdate: new Date()})
-    }
+    // 5 days matches the freshness window of the removed itemresponse DB
+    // cache, but lives in the Next.js data cache instead of Supabase disk.
+    const DETAIL_REVALIDATE = 60 * 60 * 24 * 5;
+    const [main, credits, recommend, videos] = await Promise.all([
+        tmdb(`movie/${movieid}`, {}, DETAIL_REVALIDATE),
+        tmdb(`movie/${movieid}/credits`, {}, DETAIL_REVALIDATE),
+        tmdb(`movie/${movieid}/recommendations`, {}, DETAIL_REVALIDATE),
+        tmdb(`movie/${movieid}/videos`, {}, DETAIL_REVALIDATE),
+    ]);
 
     let watchlist_bool = false;
     // @ts-ignore

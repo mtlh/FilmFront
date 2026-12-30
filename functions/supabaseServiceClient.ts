@@ -7,7 +7,7 @@ let warnedMissingKey = false;
  * Server-only Supabase client using the service-role key.
  *
  * The service role bypasses Row-Level Security, so this must only be used
- * for the server-side cache tables (top500, store_api, itemresponse) and
+ * for the server-side cache tables (top500, store_api) and
  * for reading a shared list by id on the server. It must never be imported
  * by client components and the key must never be exposed as a
  * NEXT_PUBLIC_* variable or shipped to the browser.
